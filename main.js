@@ -7,31 +7,40 @@ window.addEventListener("DOMContentLoaded", () => {
   if (plugins.length) gsap.registerPlugin(...plugins);
 
   if (typeof ScrollTrigger !== "undefined") {
-    ScrollTrigger.config({
-      ignoreMobileResize: true
-    });
+    ScrollTrigger.config({ ignoreMobileResize: true });
   }
 
   const isMobile = window.matchMedia("(max-width: 767px)").matches;
   const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
 
   const navbar = document.querySelector(".navbar");
-  const heroTitle = document.querySelector(".hero-title");
+  const heroTitle = document.getElementById("hero-title") || document.querySelector(".hero-title");
   const navItems = document.querySelectorAll(".nav-item");
   const dinoWrapper = document.querySelector(".dino-wrapper");
-  const dinoViewer = dinoWrapper ? dinoWrapper.querySelector("model-viewer") : null;
-  const badge360 = document.querySelector(".badge-360");
+  const dinoViewer =
+    document.getElementById("hero-trex") ||
+    (dinoWrapper ? dinoWrapper.querySelector("model-viewer") : null);
   const heroCaption = document.querySelector(".hero-caption");
   const captionTextEl = document.querySelector(".caption-text");
   const scrollCueEl = document.querySelector(".scroll-cue");
+
+  const burgerBtn = document.querySelector(".burger-btn");
+  const mobileMenu = document.querySelector(".mobile-menu");
+  const mobileNavItems = document.querySelectorAll(".mobile-nav-item");
+  const mobileMenuTag = document.querySelector(".mobile-menu-tag");
+  const mobileVrCta = document.querySelector(".mobile-vr-cta");
+  const line1 = document.querySelector(".burger-line.line-1");
+  const line2 = document.querySelector(".burger-line.line-2");
+  const line3 = document.querySelector(".burger-line.line-3");
 
   const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&#%*";
 
   let scrollIdleTimer = null;
   let virtualScroll = 0;
+  let isMenuOpen = false;
 
   function activateNavOnScroll() {
-    if (!navbar) return;
+    if (!navbar || isMenuOpen) return;
     clearTimeout(scrollIdleTimer);
     navbar.classList.add("is-clear-glass");
 
@@ -44,7 +53,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
     scrollIdleTimer = setTimeout(() => {
       const currentY = window.scrollY || virtualScroll;
-      if (!navbar.matches(":hover") && currentY > 25) {
+      if (!navbar.matches(":hover") && currentY > 25 && !isMenuOpen) {
         gsap.to(navbar, {
           y: -130,
           duration: 0.4,
@@ -245,7 +254,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   function handlePointerMove(clientX, clientY) {
-    if (!activeChars.length || isPlayingIntro) return;
+    if (!activeChars.length || isPlayingIntro || isMenuOpen) return;
     if (window.scrollY > 90) return;
 
     const triggerRadius = isMobile ? 115 : 150;
@@ -403,15 +412,11 @@ window.addEventListener("DOMContentLoaded", () => {
         captionTextEl,
         {
           duration: isMobile ? 1.2 : 1.5,
-          text: {
-            value: rawLines,
-            delimiter: ""
-          },
+          text: { value: rawLines, delimiter: "" },
           ease: "none",
           onUpdate: function () {
             const current = captionTextEl.textContent;
             if (!current) return;
-
             const withBreaks = current.replace(/\n/g, "<br>");
             if (this.progress() < 1) {
               const lastChar = withBreaks.slice(-1);
@@ -428,8 +433,7 @@ window.addEventListener("DOMContentLoaded", () => {
           },
           onComplete: () => {
             captionTextEl.innerHTML =
-              rawLines.replace(/\n/g, "<br>") +
-              `<span class="type-cursor">▌</span>`;
+              rawLines.replace(/\n/g, "<br>") + `<span class="type-cursor">▌</span>`;
           }
         },
         "-=0.1"
@@ -457,8 +461,7 @@ window.addEventListener("DOMContentLoaded", () => {
           },
           onComplete: () => {
             captionTextEl.innerHTML =
-              rawLines.replace(/\n/g, "<br>") +
-              `<span class="type-cursor">▌</span>`;
+              rawLines.replace(/\n/g, "<br>") + `<span class="type-cursor">▌</span>`;
           }
         },
         "-=0.1"
@@ -480,22 +483,89 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   if (dinoViewer) {
-    const syncViewerFraming = () => {
-      const w = window.innerWidth;
-      if (w <= 767) {
-        dinoViewer.setAttribute("camera-orbit", "0deg 78deg 52%");
-        dinoViewer.setAttribute("field-of-view", "16deg");
-      } else if (w <= 1024) {
-        dinoViewer.setAttribute("camera-orbit", "0deg 78deg 58%");
-        dinoViewer.setAttribute("field-of-view", "17deg");
-      } else {
-        dinoViewer.setAttribute("camera-orbit", "0deg 78deg 55%");
-        dinoViewer.setAttribute("field-of-view", "18deg");
-      }
+    let hasUserInteracted = false;
+    let isEdgeLocked = false;
+    let lastValidOrbit = null;
+
+    const edgeThreshold = () => (window.matchMedia("(max-width: 767px)").matches ? 32 : 24);
+    const isNearScreenEdge = (clientX) => {
+      if (typeof clientX !== "number") return false;
+      const margin = edgeThreshold();
+      return clientX <= margin || clientX >= window.innerWidth - margin;
     };
 
-    dinoViewer.addEventListener("load", syncViewerFraming);
-    window.addEventListener("resize", syncViewerFraming, { passive: true });
+    const syncFrontFacingFraming = () => {
+      if (hasUserInteracted) return;
+      const w = window.innerWidth;
+      if (w <= 767) {
+        dinoViewer.setAttribute("camera-orbit", "0deg 82deg 86%");
+        dinoViewer.setAttribute("field-of-view", "22deg");
+      } else if (w <= 1024) {
+        dinoViewer.setAttribute("camera-orbit", "0deg 82deg 82%");
+        dinoViewer.setAttribute("field-of-view", "23deg");
+      } else {
+        dinoViewer.setAttribute("camera-orbit", "0deg 82deg 80%");
+        dinoViewer.setAttribute("field-of-view", "24deg");
+      }
+      lastValidOrbit = dinoViewer.getAttribute("camera-orbit");
+    };
+
+    dinoViewer.addEventListener("load", syncFrontFacingFraming, { once: true });
+
+    const lockOrbitAtEdge = () => {
+      if (!lastValidOrbit) {
+        lastValidOrbit = dinoViewer.getAttribute("camera-orbit") || "0deg 82deg 80%";
+      }
+      isEdgeLocked = true;
+      dinoViewer.setAttribute("camera-orbit", lastValidOrbit);
+    };
+
+    dinoViewer.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (isMenuOpen) return;
+        if (isNearScreenEdge(e.clientX)) {
+          lockOrbitAtEdge();
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        isEdgeLocked = false;
+        lastValidOrbit = dinoViewer.getAttribute("camera-orbit") || lastValidOrbit;
+      },
+      { capture: true, passive: false }
+    );
+
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        if (isMenuOpen) return;
+        if (isNearScreenEdge(e.clientX)) {
+          lockOrbitAtEdge();
+        } else if (isEdgeLocked) {
+          isEdgeLocked = false;
+        }
+      },
+      { capture: true, passive: true }
+    );
+
+    dinoViewer.addEventListener(
+      "camera-change",
+      (e) => {
+        if (!e.detail || e.detail.source !== "user-interaction") return;
+        hasUserInteracted = true;
+
+        if (isEdgeLocked && lastValidOrbit) {
+          dinoViewer.setAttribute("camera-orbit", lastValidOrbit);
+          return;
+        }
+        lastValidOrbit = dinoViewer.getAttribute("camera-orbit");
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("pointerup", () => { isEdgeLocked = false; }, { passive: true });
+    window.addEventListener("pointercancel", () => { isEdgeLocked = false; }, { passive: true });
   }
 
   if (dinoWrapper) {
@@ -516,6 +586,7 @@ window.addEventListener("DOMContentLoaded", () => {
       const dinoScale = gsap.quickTo(dinoWrapper, "scale", { duration: 0.5, ease: "power2.out" });
 
       document.addEventListener("mousemove", (e) => {
+        if (isMenuOpen) return;
         const normX = (e.clientX / window.innerWidth) * 2 - 1;
         const normY = (e.clientY / window.innerHeight) * 2 - 1;
         const centerProximity = 1 - Math.min(Math.hypot(normX, normY), 1);
@@ -541,13 +612,137 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  if (badge360) {
-    badge360.addEventListener("mouseenter", () => {
-      gsap.to(badge360, { scale: 1.12, rotation: 12, duration: 0.35, ease: "back.out(2)" });
+  // ===== البرجر مينو =====
+  if (burgerBtn && mobileMenu) {
+    gsap.set(mobileMenu, {
+      clipPath: "circle(0% at calc(100% - 42px) 42px)",
+      autoAlpha: 0
     });
-    badge360.addEventListener("mouseleave", () => {
-      gsap.to(badge360, { scale: 1, rotation: 0, duration: 0.35, ease: "power2.out" });
+
+    const menuTl = gsap.timeline({
+      paused: true,
+      onReverseComplete: () => {
+        mobileMenu.classList.remove("is-open");
+        mobileMenu.setAttribute("aria-hidden", "true");
+        burgerBtn.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+    });
+
+    if (line1 && line2 && line3) {
+      menuTl
+        .to(line2, { scaleX: 0, opacity: 0, duration: 0.18, ease: "power2.in" }, 0)
+        .to(line1, { y: 9, rotate: 45, duration: 0.28, ease: "power3.out" }, 0.05)
+        .to(line3, { y: -9, rotate: -45, duration: 0.28, ease: "power3.out" }, 0.05);
+    }
+
+    menuTl
+      .to(
+        mobileMenu,
+        {
+          autoAlpha: 1,
+          clipPath: "circle(150% at calc(100% - 42px) 42px)",
+          duration: 0.55,
+          ease: "power3.inOut"
+        },
+        0
+      )
+      .fromTo(
+        mobileMenuTag,
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" },
+        "-=0.25"
+      )
+      .fromTo(
+        mobileNavItems,
+        { x: -28, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.42, stagger: 0.065, ease: "power3.out" },
+        "-=0.2"
+      )
+      .fromTo(
+        mobileVrCta,
+        { y: 18, opacity: 0, scale: 0.96 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.5)" },
+        "-=0.22"
+      );
+
+    const openMenu = () => {
+      if (isMenuOpen) return;
+      isMenuOpen = true;
+      mobileMenu.classList.add("is-open");
+      mobileMenu.setAttribute("aria-hidden", "false");
+      burgerBtn.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+      menuTl.play();
+    };
+
+    const closeMenu = () => {
+      if (!isMenuOpen) return;
+      isMenuOpen = false;
+      menuTl.reverse();
+    };
+
+    const toggleMenu = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (isMenuOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    };
+
+    burgerBtn.addEventListener("click", toggleMenu);
+
+    mobileNavItems.forEach((item) => {
+      item.addEventListener("click", (e) => {
+        e.preventDefault();
+        mobileNavItems.forEach((el) => el.classList.remove("active"));
+        item.classList.add("active");
+
+        const newTitle = item.getAttribute("data-title");
+        if (heroTitle && newTitle) {
+          heroTitle.textContent = newTitle;
+          activeChars = [];
+          scrambleText(heroTitle, newTitle, 0.55, () => {
+            initTitleInteractions(false);
+          });
+        }
+        closeMenu();
+      });
+    });
+
+    if (mobileVrCta) {
+      mobileVrCta.addEventListener("click", async (e) => {
+        e.preventDefault();
+        closeMenu();
+
+        if (dinoViewer) {
+          dinoViewer.scrollIntoView({ behavior: "smooth", block: "center" });
+          try {
+            if (dinoViewer.canActivateAR && typeof dinoViewer.activateAR === "function") {
+              await dinoViewer.activateAR();
+            } else if (typeof dinoViewer.requestFullscreen === "function") {
+              await dinoViewer.requestFullscreen();
+            }
+          } catch (_) {}
+        }
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isMenuOpen) {
+        closeMenu();
+      }
     });
   }
 });
-  
+mobileNavItems.forEach((item) => {
+      item.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        mobileNavItems.forEach((el) => el.classList.remove("active"));
+        item.classList.add("active");
+        closeMenu();
+      });
+    });

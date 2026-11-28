@@ -11,10 +11,9 @@
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 <body>
-
-  <header class="navbar">
+<header class="navbar">
     <a href="#" class="brand">
-     <img src="img/Object.png" alt="">
+      <img src="img/Object.png" alt="">
     </a>
 
     <nav class="nav-links">
@@ -25,8 +24,43 @@
       <a href="#contact" class="nav-item" data-title="CONNECT">CONTACT US</a>
     </nav>
 
-    <a href="#vr" class="vr-btn">EXPLORE IN VR</a>
+    <div class="nav-actions">
+      <button type="button" class="burger-btn" aria-label="Toggle Menu" aria-expanded="false">
+        <span class="burger-line line-1"></span>
+        <span class="burger-line line-2"></span>
+        <span class="burger-line line-3"></span>
+      </button>
+    </div>
   </header>
+
+  <aside class="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-tag">[ MESOZOIC ARCHIVE // NAVIGATION ]</div>
+      <nav class="mobile-nav-list">
+        <a href="#home" class="mobile-nav-item active" data-title="UNEARTHED">
+          <span class="menu-idx">01</span>
+          <span class="menu-label">HOME</span>
+        </a>
+        <a href="#fossils" class="mobile-nav-item" data-title="FOSSILS">
+          <span class="menu-idx">02</span>
+          <span class="menu-label">FOSSILS</span>
+        </a>
+        <a href="#visit" class="mobile-nav-item" data-title="DISCOVER">
+          <span class="menu-idx">03</span>
+          <span class="menu-label">PLAN YOUR VISIT</span>
+        </a>
+        <a href="#about" class="mobile-nav-item" data-title="HISTORY">
+          <span class="menu-idx">04</span>
+          <span class="menu-label">ABOUT</span>
+        </a>
+        <a href="#contact" class="mobile-nav-item" data-title="CONNECT">
+          <span class="menu-idx">05</span>
+          <span class="menu-label">CONTACT US</span>
+        </a>
+      </nav>
+      <a href="#vr" class="mobile-vr-cta" role="button">EXPLORE IN VR ↗</a>
+    </div>
+  </aside>
 
   <main>
     <section class="s-1">
@@ -47,29 +81,33 @@
 
       <h1 class="hero-title" id="hero-title">UNEARTHED</h1>
 
-      <div class="dino-wrapper">
-        <model-viewer 
-          id="hero-trex"
-          src="Untitled.glb" 
-          alt="Animated Tyrannosaurus Rex 3D"
-          autoplay
-          interaction-prompt="none"
-          disable-zoom
-          disable-pan
-          camera-orbit="-18deg 82deg 80%"
-          camera-target="0m 1.6m 0m"
-          field-of-view="24deg"
-          shadow-intensity="1"
-          tone-mapping="aces"
-          exposure="1"
-          ar 
-         scale="4.2 4.2 4.2"
-          ar-modes="webxr scene-viewer quick-look">
-          
-          <div slot="progress-bar" style="display: none;"></div>
-          <button slot="ar-button" style="display: none;"></button>
-        </model-viewer>
-      </div>
+    <div class="dino-wrapper">
+  <model-viewer
+    id="hero-trex"
+    src="Untitled.glb"
+    alt="Animated Tyrannosaurus Rex 3D"
+    autoplay
+    camera-controls
+    touch-action="pan-y"
+    interaction-prompt="none"
+    disable-zoom
+    disable-pan
+    camera-orbit="-18deg 82deg 80%"
+    min-camera-orbit="-180deg 82deg 80%"
+    max-camera-orbit="180deg 82deg 80%"
+    camera-target="0m 1.6m 0m"
+    field-of-view="24deg"
+    shadow-intensity="1"
+    tone-mapping="aces"
+    exposure="1"
+    ar
+    scale="5.2 5.2 5.2"
+    ar-modes="webxr scene-viewer quick-look">
+
+    <div slot="progress-bar" style="display: none;"></div>
+    <button slot="ar-button" style="display: none;"></button>
+  </model-viewer>
+</div>
     </section>
   </main>
 

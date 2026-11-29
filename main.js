@@ -12,6 +12,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   const isMobile = window.matchMedia("(max-width: 767px)").matches;
   const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+  const smoothScrub = isMobile ? 0.75 : 1.35;
 
   const navbar = document.querySelector(".navbar");
   const heroTitle = document.getElementById("hero-title") || document.querySelector(".hero-title");
@@ -41,12 +42,13 @@ window.addEventListener("DOMContentLoaded", () => {
   let isMenuOpen = false;
   let isDinoDragging = false;
 
-  // ===== تشغيل Lenis لو محمل في الصفحة بدون أخطاء =====
   let lenis = null;
   if (typeof Lenis !== "undefined") {
     lenis = new Lenis({
-      lerp: 0.08,
-      smoothWheel: true
+      lerp: 0.075,
+      smoothWheel: true,
+      syncTouch: true,
+      touchMultiplier: 1.15
     });
 
     if (typeof ScrollTrigger !== "undefined") {
@@ -60,30 +62,23 @@ window.addEventListener("DOMContentLoaded", () => {
     gsap.ticker.lagSmoothing(0);
   }
 
-  // ===== النافبار مع السكرول =====
-  function activateNavOnScroll() {
+  function hideNavOnScroll() {
     if (!navbar || isMenuOpen) return;
     clearTimeout(scrollIdleTimer);
     navbar.classList.add("is-clear-glass");
-
-    gsap.to(navbar, {
-      y: 0,
-      duration: 0.3,
-      ease: "power3.out",
-      overwrite: "auto"
-    });
 
     scrollIdleTimer = setTimeout(() => {
       const currentY = window.scrollY || virtualScroll;
       if (!navbar.matches(":hover") && currentY > 25 && !isMenuOpen) {
         gsap.to(navbar, {
           y: -130,
-          duration: 0.4,
+          autoAlpha: 0,
+          duration: 0.35,
           ease: "power2.inOut",
           overwrite: "auto"
         });
       }
-    }, 1200);
+    }, 350);
   }
 
   function resetNavToTop() {
@@ -92,6 +87,7 @@ window.addEventListener("DOMContentLoaded", () => {
     navbar.classList.remove("is-clear-glass");
     gsap.to(navbar, {
       y: 0,
+      autoAlpha: 1,
       duration: 0.3,
       ease: "power2.out",
       overwrite: "auto"
@@ -105,7 +101,7 @@ window.addEventListener("DOMContentLoaded", () => {
         virtualScroll = 0;
         resetNavToTop();
       } else {
-        activateNavOnScroll();
+        hideNavOnScroll();
       }
     },
     { passive: true }
@@ -119,13 +115,12 @@ window.addEventListener("DOMContentLoaded", () => {
       if (virtualScroll <= 25) {
         resetNavToTop();
       } else {
-        activateNavOnScroll();
+        hideNavOnScroll();
       }
     },
     { passive: true }
   );
 
-  // ===== تأثير Scramble للنصوص =====
   function scrambleText(element, finalText, duration = 0.35, onDone = null) {
     if (!element) return;
     if (element._scrambleTween) element._scrambleTween.kill();
@@ -163,7 +158,6 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ===== تفاعل حروف UNEARTHED =====
   let activeChars = [];
   let charStates = [];
   let scatterTween = null;
@@ -210,7 +204,7 @@ window.addEventListener("DOMContentLoaded", () => {
         trigger: ".s-1",
         start: "top top",
         end: "55% top",
-        scrub: isMobile ? 0.35 : 0.75,
+        scrub: smoothScrub,
         onLeaveBack: () => {
           activeChars.forEach((char, idx) => {
             if (charStates[idx]) restoreChar(char, charStates[idx]);
@@ -390,7 +384,6 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // ===== روابط النافبار في الديسكتوب =====
   navItems.forEach((item) => {
     const targetEl = item.querySelector(".nav-text") || item;
     const originalLabel = targetEl.textContent.trim();
@@ -429,7 +422,6 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ===== كتابة الكابشن + زرار SCROLL TO EXPLORE =====
   if (heroCaption && captionTextEl) {
     const rawLines = captionTextEl.innerHTML
       .replace(/<br\s*\/?>/gi, "\n")
@@ -523,7 +515,6 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // ===== النزول للسكشن اللي بعده عند الضغط على [ SCROLL TO EXPLORE ↓ ] =====
   if (scrollCueEl) {
     scrollCueEl.addEventListener("click", (e) => {
       e.preventDefault();
@@ -534,7 +525,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
       if (targetSection) {
         if (lenis) {
-          lenis.scrollTo(targetSection, { duration: 1.1 });
+          lenis.scrollTo(targetSection, { duration: 1.2 });
         } else {
           targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
         }
@@ -542,7 +533,6 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ===== قفل حواف الشاشة للتيريكس + التوجيه الأمامي =====
   if (dinoViewer) {
     let hasUserInteracted = false;
     let isEdgeLocked = false;
@@ -635,7 +625,6 @@ window.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("pointercancel", releaseDinoDrag, { passive: true });
   }
 
-  // ===== حركة GSAP الخاصة بالدايناصور =====
   if (dinoWrapper) {
     gsap.set(dinoWrapper, { xPercent: -50, y: 0, scale: 1 });
 
@@ -686,13 +675,12 @@ window.addEventListener("DOMContentLoaded", () => {
           trigger: ".s-1",
           start: "top top",
           end: "bottom top",
-          scrub: isMobile ? 0.35 : true
+          scrub: smoothScrub
         }
       });
     }
   }
 
-  // ===== دايرة 360° DISCOVER =====
   const badge360 = document.getElementById("badge360") || document.querySelector(".badge-360");
   const badgeRingSvg = badge360 ? badge360.querySelector(".badge-ring-svg") : null;
 
@@ -725,7 +713,6 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ===== البرجر مينو =====
   if (burgerBtn && mobileMenu) {
     gsap.set(mobileMenu, {
       clipPath: "circle(0% at calc(100% - 42px) 42px)",
@@ -839,82 +826,387 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ===== حركة GSAP لسيكشن .s-2 =====
+  const eraButtons = document.querySelectorAll(".evo-era-btn");
+  const eraPanels = document.querySelectorAll("[data-era-panel]");
+  const mammothViewer =
+    document.getElementById("s2-mammoth-viewer") ||
+    document.querySelector(".s2-mammoth-abs model-viewer");
+  const s2MammothBox = document.querySelector(".s2-mammoth-abs");
+  const s2AirImg = document.querySelector(".evo-air-img");
+  const s2MarineImg = document.querySelector(".evo-marine-img");
+  const s2SectionEl = document.querySelector(".s-2");
+
+  if (mammothViewer) {
+    const setMobileFrontOrbit = () => {
+      if (!window.matchMedia("(max-width: 767px)").matches) return;
+      mammothViewer.cameraOrbit = "0deg 82deg 85%";
+      if (typeof mammothViewer.jumpCameraToGoal === "function") {
+        mammothViewer.jumpCameraToGoal();
+      }
+    };
+
+    if (mammothViewer.loaded) {
+      setMobileFrontOrbit();
+    }
+    mammothViewer.addEventListener("load", setMobileFrontOrbit);
+    window.addEventListener("resize", setMobileFrontOrbit, { passive: true });
+  }
+
+  let activeEraTween = null;
+
+  function runInteractiveEraGSAP(selectedEra, orbitValue) {
+    if (activeEraTween) {
+      activeEraTween.kill();
+    }
+
+    eraButtons.forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-era") === selectedEra);
+    });
+
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    activeEraTween = tl;
+
+    eraPanels.forEach((panel) => {
+      const panelEra = panel.getAttribute("data-era-panel");
+      panel.classList.remove("is-dimmed", "is-highlighted");
+
+      if (selectedEra === "all") {
+        tl.to(panel, { opacity: 1, scale: 1, duration: 0.35, clearProps: "transform" }, 0);
+      } else if (panelEra === selectedEra) {
+        panel.classList.add("is-highlighted");
+        tl.to(panel, { opacity: 1, scale: 1.02, duration: 0.35 }, 0);
+      } else {
+        panel.classList.add("is-dimmed");
+        tl.to(panel, { opacity: 0.35, scale: 0.985, duration: 0.35 }, 0);
+      }
+    });
+
+    if (mammothViewer && orbitValue) {
+      mammothViewer.setAttribute("camera-orbit", orbitValue);
+    }
+
+    if (s2MammothBox) {
+      s2MammothBox.classList.toggle("is-focused", selectedEra === "ice");
+      tl.fromTo(
+        s2MammothBox,
+        { opacity: 0.78 },
+        { opacity: 1, duration: 0.4, clearProps: "opacity" },
+        0
+      );
+    }
+  }
+
+  eraButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const era = btn.getAttribute("data-era") || "all";
+      const orbit = btn.getAttribute("data-orbit") || "15deg 80deg 85%";
+      runInteractiveEraGSAP(era, orbit);
+    });
+  });
+
+  eraPanels.forEach((panel) => {
+    const panelEra = panel.getAttribute("data-era-panel");
+    const matchingBtn = document.querySelector(`.evo-era-btn[data-era="${panelEra}"]`);
+    const matchingOrbit = matchingBtn ? matchingBtn.getAttribute("data-orbit") : null;
+
+    panel.addEventListener("click", () => {
+      runInteractiveEraGSAP(panelEra, matchingOrbit);
+    });
+
+    if (!isTouchDevice) {
+      const setX = gsap.quickTo(panel, "x", { duration: 0.35, ease: "power2.out" });
+      const setY = gsap.quickTo(panel, "y", { duration: 0.35, ease: "power2.out" });
+
+      panel.addEventListener("mousemove", (e) => {
+        const rect = panel.getBoundingClientRect();
+        const relX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const relY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        setX(relX * 8);
+        setY(relY * 6);
+      });
+
+      panel.addEventListener("mouseleave", () => {
+        setX(0);
+        setY(0);
+      });
+    }
+  });
+
+  if (!isTouchDevice) {
+    [s2AirImg, s2MarineImg].filter(Boolean).forEach((imgEl, idx) => {
+      const imgX = gsap.quickTo(imgEl, "x", { duration: 0.3, ease: "power2.out" });
+      const imgY = gsap.quickTo(imgEl, "y", { duration: 0.3, ease: "power2.out" });
+      const imgRot = gsap.quickTo(imgEl, "rotation", { duration: 0.3, ease: "power2.out" });
+
+      imgEl.addEventListener("mousemove", (e) => {
+        const rect = imgEl.getBoundingClientRect();
+        const relX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const relY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        imgX(relX * (idx === 0 ? 10 : 12));
+        imgY(relY * 7);
+        imgRot(relX * (idx === 0 ? 4 : -3));
+      });
+
+      imgEl.addEventListener("mouseleave", () => {
+        imgX(0);
+        imgY(0);
+        imgRot(0);
+      });
+    });
+  }
+
+  if (s2SectionEl) {
+    s2SectionEl.addEventListener("dblclick", () => {
+      runInteractiveEraGSAP("all", "15deg 80deg 85%");
+    });
+  }
+
+  const extinctAnimals = [
+    {
+      id: "tyrannosaur",
+      name: "TYRANNOSAUR",
+      side: "left",
+      bgColor: "#50b648",
+      titleColor: "#F8F4EB",
+      img: "img/tyrannosaur.svg",
+      era: "Late Cretaceous",
+      diet: "Carnivore"
+    },
+    {
+      id: "mammoth",
+      name: "MAMMOTH",
+      side: "right",
+      bgColor: "#e6cfe0",
+      titleColor: "#4a332d",
+      img: "img/mammoth.svg",
+      era: "Pleistocene",
+      diet: "Herbivore"
+    },
+    {
+      id: "stegosaurus",
+      name: "STEGOSAURUS",
+      side: "left",
+      bgColor: "#a85a1f",
+      titleColor: "#F8F4EB",
+      img: "img/stegosaurus.svg",
+      era: "Late Jurassic",
+      diet: "Herbivore"
+    },
+    {
+      id: "triceratops",
+      name: "TRICERATOPS",
+      side: "right",
+      bgColor: "#265c63",
+      titleColor: "#F8F4EB",
+      img: "img/triceratops.svg",
+      era: "Late Cretaceous",
+      diet: "Herbivore"
+    }
+  ];
+
+  const stampsGrid = document.getElementById("extinct-stamps-grid");
+
+  if (stampsGrid) {
+    stampsGrid.innerHTML = extinctAnimals
+      .map(
+        (animal) => `
+        <article
+          class="stamp-card is-${animal.side}"
+          data-animal-id="${animal.id}"
+          style="--stamp-bg: ${animal.bgColor}; --stamp-title-color: ${animal.titleColor};"
+        >
+          <div class="stamp-inner">
+            <div class="stamp-meta">
+              <h3 class="stamp-title">${animal.name}</h3>
+              <button type="button" class="stamp-btn" data-animal-id="${animal.id}">VIEW MORE</button>
+            </div>
+            <img src="${animal.img}" alt="${animal.name}" class="stamp-img">
+          </div>
+        </article>
+      `
+      )
+      .join("");
+
+    const stampCards = stampsGrid.querySelectorAll(".stamp-card");
+
+    stampCards.forEach((card) => {
+      const imgEl = card.querySelector(".stamp-img");
+
+      if (!isTouchDevice) {
+        card.addEventListener("mouseenter", () => {
+          gsap.to(card, {
+            y: -6,
+            rotation: card.classList.contains("is-left") ? -0.8 : 0.8,
+            duration: 0.28,
+            ease: "power2.out"
+          });
+          if (imgEl) {
+            gsap.to(imgEl, { scale: 1.06, duration: 0.3, ease: "power2.out" });
+          }
+        });
+
+        card.addEventListener("mouseleave", () => {
+          gsap.to(card, { y: 0, rotation: 0, duration: 0.3, ease: "power2.out" });
+          if (imgEl) {
+            gsap.to(imgEl, { scale: 1, duration: 0.3, ease: "power2.out" });
+          }
+        });
+      }
+
+      card.addEventListener("click", () => {
+        const selectedId = card.getAttribute("data-animal-id");
+        const selectedAnimal = extinctAnimals.find((item) => item.id === selectedId);
+        if (!selectedAnimal) return;
+
+        gsap.fromTo(
+          card,
+          { scale: 0.97 },
+          { scale: 1, duration: 0.35, ease: "back.out(1.7)" }
+        );
+
+        console.log("Selected specimen:", selectedAnimal);
+      });
+    });
+  }
+
   if (typeof ScrollTrigger !== "undefined") {
     const s2Section = document.querySelector(".s-2");
     const s2Title = document.querySelector(".s-2 h2");
-    const s2Left = document.querySelector(".evo-detail-left");
-    const s2Center = document.querySelector(".evo-detail-center");
-    const s2Right = document.querySelector(".evo-detail-right");
-    const s2AirImg = document.querySelector(".evo-air-img");
-    const s2MarineImg = document.querySelector(".evo-marine-img");
+    const s2EraTabs = document.querySelector(".evo-era-tabs");
+    const s2Cols = [
+      document.querySelector(".evo-detail-left"),
+      document.querySelector(".evo-detail-center"),
+      document.querySelector(".evo-detail-right")
+    ].filter(Boolean);
     const s2MammothAbs = document.querySelector(".s2-mammoth-abs");
 
     if (s2Section && s2Title) {
-      gsap.from(s2Title, {
-        y: isMobile ? 22 : 36,
-        opacity: 0,
-        duration: 0.65,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
+      gsap.fromTo(
+        s2Title,
+        { y: isMobile ? 24 : 42, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: s2Section,
+            start: "top 82%",
+            once: true
+          }
+        }
+      );
+    }
+
+    if (s2Section && s2EraTabs) {
+      gsap.fromTo(
+        s2EraTabs,
+        { y: 18, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.55,
+          delay: 0.1,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: s2Section,
+            start: "top 80%",
+            once: true
+          }
+        }
+      );
+    }
+
+    if (s2Section && s2Cols.length) {
+      gsap.fromTo(
+        s2Cols,
+        { y: isMobile ? 24 : 40, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".evo-detail-block",
+            start: "top 80%",
+            once: true
+          }
+        }
+      );
+    }
+
+    if (s2Section && s2AirImg) {
+      gsap.fromTo(
+        s2AirImg,
+        { x: -18, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: s2Section,
+            start: "top 78%",
+            once: true
+          }
+        }
+      );
+
+      gsap.to(s2AirImg, {
+        y: isMobile ? -12 : -22,
+        ease: "none",
         scrollTrigger: {
           trigger: s2Section,
-          start: "top 82%",
-          once: true
+          start: "top bottom",
+          end: "bottom top",
+          scrub: smoothScrub
         }
       });
     }
 
-    const s2Cols = [s2Left, s2Center, s2Right].filter(Boolean);
-    if (s2Section && s2Cols.length) {
-      gsap.from(s2Cols, {
-        y: isMobile ? 20 : 32,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.12,
-        ease: "power2.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: ".evo-detail-block",
-          start: "top 80%",
-          once: true
+    if (s2Section && s2MarineImg) {
+      gsap.fromTo(
+        s2MarineImg,
+        { x: 18, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".evo-detail-center",
+            start: "top 78%",
+            once: true
+          }
         }
-      });
-    }
+      );
 
-    if (s2AirImg) {
-      gsap.to(s2AirImg, {
-        y: -6,
-        x: 4,
-        duration: 2.2,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut"
-      });
-    }
-
-    if (s2MarineImg) {
       gsap.to(s2MarineImg, {
-        x: 6,
-        duration: 2.5,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut"
+        y: isMobile ? -10 : -18,
+        ease: "none",
+        scrollTrigger: {
+          trigger: s2Section,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: smoothScrub
+        }
       });
     }
 
     if (s2Section && s2MammothAbs) {
       gsap.fromTo(
         s2MammothAbs,
-        {
-          opacity: 0,
-          x: isMobile ? 0 : 36
-        },
+        { opacity: 0 },
         {
           opacity: 1,
-          x: 0,
-          duration: 0.8,
-          ease: "power3.out",
+          duration: 0.85,
+          ease: "power2.out",
           clearProps: "opacity",
           scrollTrigger: {
             trigger: s2Section,
@@ -924,294 +1216,154 @@ window.addEventListener("DOMContentLoaded", () => {
         }
       );
     }
-  }
-});
 
-const eraButtons = document.querySelectorAll(".evo-era-btn");
-const eraPanels = document.querySelectorAll("[data-era-panel]");
-const mammothViewer = document.getElementById("s2-mammoth-viewer");
-const s2MammothBox = document.querySelector(".s2-mammoth-abs");
-const s2AirImg = document.querySelector(".evo-air-img");
-const s2MarineImg = document.querySelector(".evo-marine-img");
-const s2SectionEl = document.querySelector(".s-2");
+    const s3Section = document.querySelector(".s-3");
+    const s3HeaderItems = document.querySelectorAll(
+      ".s3-header .s3-badge, .s3-header .s3-title, .s3-header .s3-subtitle, .s3-header .s3-vr-btn"
+    );
+    const s3FoliageTl = document.querySelector(".s3-foliage-tl");
+    const s3FoliageTr = document.querySelector(".s3-foliage-tr");
+    const s3BottomFossil = document.querySelector(".s3-bottom-fossil");
+    const s3Cards = document.querySelectorAll("#extinct-stamps-grid .stamp-card");
 
-let activeEraTween = null;
-
-function runInteractiveEraGSAP(selectedEra, orbitValue) {
-  if (activeEraTween) {
-    activeEraTween.kill();
-  }
-
-  eraButtons.forEach((btn) => {
-    btn.classList.toggle("active", btn.getAttribute("data-era") === selectedEra);
-  });
-
-  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-  activeEraTween = tl;
-
-  eraPanels.forEach((panel) => {
-    const panelEra = panel.getAttribute("data-era-panel");
-    panel.classList.remove("is-dimmed", "is-highlighted");
-
-    if (selectedEra === "all") {
-      tl.to(
-        panel,
+    if (s3Section && s3HeaderItems.length) {
+      gsap.fromTo(
+        s3HeaderItems,
+        { y: isMobile ? 18 : 28, opacity: 0 },
         {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: s3Section,
+            start: "top 82%",
+            once: true
+          }
+        }
+      );
+    }
+
+    if (s3Section && s3FoliageTl) {
+      gsap.fromTo(
+        s3FoliageTl,
+        { x: -24, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.75,
+          ease: "power2.out",
+          clearProps: "opacity",
+          scrollTrigger: {
+            trigger: s3Section,
+            start: "top 85%",
+            once: true
+          }
+        }
+      );
+
+      gsap.to(s3FoliageTl, {
+        y: isMobile ? 16 : 32,
+        rotation: isMobile ? -1.5 : -2.5,
+        ease: "none",
+        scrollTrigger: {
+          trigger: s3Section,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: smoothScrub
+        }
+      });
+    }
+
+    if (s3Section && s3FoliageTr) {
+      gsap.fromTo(
+        s3FoliageTr,
+        { x: 24, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.75,
+          ease: "power2.out",
+          clearProps: "opacity",
+          scrollTrigger: {
+            trigger: s3Section,
+            start: "top 85%",
+            once: true
+          }
+        }
+      );
+
+      gsap.to(s3FoliageTr, {
+        y: isMobile ? 16 : 32,
+        rotation: isMobile ? 1.5 : 2.5,
+        ease: "none",
+        scrollTrigger: {
+          trigger: s3Section,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: smoothScrub
+        }
+      });
+    }
+
+    if (s3Section && s3Cards.length) {
+      gsap.fromTo(
+        s3Cards,
+        { y: isMobile ? 22 : 36, opacity: 0, scale: 0.97 },
+        {
+          y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.35,
-          clearProps: "transform"
-        },
-        0
+          duration: 0.65,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: "#extinct-stamps-grid",
+            start: "top 82%",
+            once: true
+          }
+        }
       );
-    } else if (panelEra === selectedEra) {
-      panel.classList.add("is-highlighted");
-      tl.to(
-        panel,
+    }
+
+    if (s3Section && s3BottomFossil) {
+      gsap.set(s3BottomFossil, { xPercent: -50, y: 0, opacity: 1 });
+
+      gsap.fromTo(
+        s3BottomFossil,
+        { xPercent: -50, y: isMobile ? 16 : 28, opacity: 0 },
         {
+          xPercent: -50,
+          y: 0,
           opacity: 1,
-          scale: 1.02,
-          duration: 0.35
-        },
-        0
+          duration: 0.8,
+          ease: "power2.out",
+          clearProps: "opacity",
+          scrollTrigger: {
+            trigger: s3Section,
+            start: "bottom 98%",
+            once: true
+          }
+        }
       );
-    } else {
-      panel.classList.add("is-dimmed");
-      tl.to(
-        panel,
-        {
-          opacity: 0.35,
-          scale: 0.985,
-          duration: 0.35
-        },
-        0
-      );
+
+      gsap.to(s3BottomFossil, {
+        xPercent: -50,
+        y: isMobile ? -8 : -16,
+        ease: "none",
+        scrollTrigger: {
+          trigger: s3Section,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: smoothScrub
+        }
+      });
     }
-  });
-
-  if (mammothViewer && orbitValue) {
-    mammothViewer.setAttribute("camera-orbit", orbitValue);
   }
-
-  if (s2MammothBox) {
-    s2MammothBox.classList.toggle("is-focused", selectedEra === "ice");
-    tl.fromTo(
-      s2MammothBox,
-      { opacity: 0.75 },
-      {
-        opacity: 1,
-        duration: 0.45,
-        clearProps: "opacity"
-      },
-      0
-    );
-  }
-}
-
-eraButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const era = btn.getAttribute("data-era") || "all";
-    const orbit = btn.getAttribute("data-orbit") || "15deg 80deg 85%";
-    runInteractiveEraGSAP(era, orbit);
-  });
-});
-
-eraPanels.forEach((panel) => {
-  const panelEra = panel.getAttribute("data-era-panel");
-  const matchingBtn = document.querySelector(`.evo-era-btn[data-era="${panelEra}"]`);
-  const matchingOrbit = matchingBtn ? matchingBtn.getAttribute("data-orbit") : null;
-
-  panel.addEventListener("click", () => {
-    runInteractiveEraGSAP(panelEra, matchingOrbit);
-  });
-
-  if (!isTouchDevice) {
-    const setX = gsap.quickTo(panel, "x", { duration: 0.35, ease: "power2.out" });
-    const setY = gsap.quickTo(panel, "y", { duration: 0.35, ease: "power2.out" });
-
-    panel.addEventListener("mousemove", (e) => {
-      const rect = panel.getBoundingClientRect();
-      const relX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const relY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      setX(relX * 8);
-      setY(relY * 6);
-    });
-
-    panel.addEventListener("mouseleave", () => {
-      setX(0);
-      setY(0);
-    });
-  }
-});
-
-if (!isTouchDevice) {
-  [s2AirImg, s2MarineImg].filter(Boolean).forEach((imgEl, idx) => {
-    const imgX = gsap.quickTo(imgEl, "x", { duration: 0.3, ease: "power2.out" });
-    const imgY = gsap.quickTo(imgEl, "y", { duration: 0.3, ease: "power2.out" });
-    const imgRot = gsap.quickTo(imgEl, "rotation", { duration: 0.3, ease: "power2.out" });
-
-    imgEl.addEventListener("mousemove", (e) => {
-      const rect = imgEl.getBoundingClientRect();
-      const relX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const relY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      imgX(relX * (idx === 0 ? 12 : 14));
-      imgY(relY * 8);
-      imgRot(relX * (idx === 0 ? 5 : -4));
-    });
-
-    imgEl.addEventListener("mouseleave", () => {
-      imgX(0);
-      imgY(0);
-      imgRot(0);
-    });
-  });
-}
-
-if (s2SectionEl) {
-  s2SectionEl.addEventListener("dblclick", () => {
-    runInteractiveEraGSAP("all", "15deg 80deg 85%");
-  });
-}
-if (typeof ScrollTrigger !== "undefined") {
-  const s2Section = document.querySelector(".s-2");
-  const s2Title = document.querySelector(".s-2 h2");
-  const s2Left = document.querySelector(".evo-detail-left");
-  const s2Center = document.querySelector(".evo-detail-center");
-  const s2Right = document.querySelector(".evo-detail-right");
-  const s2AirImg = document.querySelector(".evo-air-img");
-  const s2MarineImg = document.querySelector(".evo-marine-img");
-  const s2MammothAbs = document.querySelector(".s2-mammoth-abs");
-
-  // 1. كشف تحريري للعنوان من الأسفل مع clip-path
-  if (s2Section && s2Title) {
-    gsap.fromTo(
-      s2Title,
-      {
-        yPercent: isMobile ? 45 : 70,
-        opacity: 0,
-        clipPath: "inset(0% 0% 100% 0%)"
-      },
-      {
-        yPercent: 0,
-        opacity: 1,
-        clipPath: "inset(0% 0% 0% 0%)",
-        duration: 0.85,
-        ease: "power4.out",
-        clearProps: "transform,opacity,clipPath",
-        scrollTrigger: {
-          trigger: s2Section,
-          start: "top 82%",
-          once: true
-        }
-      }
-    );
-  }
-
-  // 2. دخول متتابع للأعمدة الثلاثة بعمق وإمالة خفيفة
-  const s2Cols = [s2Left, s2Center, s2Right].filter(Boolean);
-  if (s2Cols.length) {
-    gsap.fromTo(
-      s2Cols,
-      {
-        y: isMobile ? 28 : 48,
-        skewY: isMobile ? 0 : 2,
-        opacity: 0
-      },
-      {
-        y: 0,
-        skewY: 0,
-        opacity: 1,
-        duration: 0.75,
-        stagger: 0.14,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: ".evo-detail-block",
-          start: "top 80%",
-          once: true
-        }
-      }
-    );
-  }
-
-  // 3. حركة طيران ناعمة للـ Pterosaur (الزاحف الطائر)
-  if (s2AirImg) {
-    gsap.to(s2AirImg, {
-      y: -8,
-      x: 6,
-      rotation: 2,
-      duration: 2.4,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut"
-    });
-  }
-
-  // 4. حركة انسيابية للـ Marine Reptile (الكائن البحري)
-  if (s2MarineImg) {
-    gsap.to(s2MarineImg, {
-      x: 8,
-      y: 3,
-      rotation: -1.5,
-      duration: 2.8,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut"
-    });
-  }
-
-  // 5. دخول لموديل الماموث + Parallax خفيف مرتبط بالسكرول مع الحفاظ على translateY(-50%)
-  if (s2Section && s2MammothAbs) {
-    gsap.fromTo(
-      s2MammothAbs,
-      {
-        opacity: 0,
-        x: isMobile ? 0 : 45
-      },
-      {
-        opacity: 1,
-        x: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        clearProps: "opacity",
-        scrollTrigger: {
-          trigger: s2Section,
-          start: "top 80%",
-          once: true
-        }
-      }
-    );
-
-    gsap.to(s2MammothAbs, {
-      y: isMobile ? -14 : -28,
-      ease: "none",
-      scrollTrigger: {
-        trigger: s2Section,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: isMobile ? 0.45 : 0.85
-      }
-    });
-  }
-}
+})
+;
 
 
-const s2MammothViewer =
-  document.getElementById("s2-mammoth-viewer") ||
-  document.querySelector(".s2-mammoth-abs model-viewer");
-
-if (s2MammothViewer) {
-  const setMobileFrontOrbit = () => {
-    if (!window.matchMedia("(max-width: 767px)").matches) return;
-    s2MammothViewer.cameraOrbit = "0deg 82deg 85%";
-    if (typeof s2MammothViewer.jumpCameraToGoal === "function") {
-      s2MammothViewer.jumpCameraToGoal();
-    }
-  };
-
-  if (s2MammothViewer.loaded) {
-    setMobileFrontOrbit();
-  }
-  s2MammothViewer.addEventListener("load", setMobileFrontOrbit);
-  window.addEventListener("resize", setMobileFrontOrbit, { passive: true });
-}

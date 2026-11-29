@@ -249,7 +249,7 @@ body::-webkit-scrollbar {
   font-size: clamp(0.82rem, 0.95vw, 0.95rem);
   letter-spacing: 1.2px;
   padding: 10px 20px;
-  border-radius: 12px;
+  border-radius: 2px;
   text-decoration: none;
   white-space: nowrap;
   transition: transform 0.25s ease, background-color 0.25s ease;
@@ -773,9 +773,9 @@ body::-webkit-scrollbar {
 .s-2{
   background-color: #F8F4EB;
   width: 100%;
-  height: 110vh;
+  height: 120vh;
   position: relative;
-  padding:100px 60px;
+  padding:120px 60px;
 
 }
 
@@ -876,10 +876,10 @@ letter-spacing: 1.28px;
 }
 @media (min-width: 768px) and (max-width: 1024px) {
   .s-2 {
-    min-height: 60vh;
-    height: 155vh;
+   
+    height: 169vh;
     padding: 88px 36px 430px;
-    overflow: hidden;
+   
   }
 
   .s-2 h2 {
@@ -941,12 +941,11 @@ letter-spacing: 1.28px;
 
   .s2-mammoth-abs {
     top: auto;
-    bottom: -0%;
-    left: 0%;
+    bottom: -4%;
+    left: 50%;
     right: auto;
     transform: translateX(-50%);
     width: 176vw;
-  
     height: 760px;
     z-index: 3;
   }
@@ -956,8 +955,9 @@ letter-spacing: 1.28px;
 @media (max-width: 767px) {
   .s-2 {
     min-height: auto;
-    height: auto;
+    height: 180vh;
     padding: 44px 18px 290px;
+
   }
 
   .s-2 h2 {
@@ -1018,13 +1018,13 @@ letter-spacing: 1.28px;
  
   .s2-mammoth-abs {
     top: auto;
-    bottom: -7%;
-    right: 0%;
+    bottom: -4%;
+    right: 10%;
     transform: translateX(50%);
     width: 1294px;
-    max-width: 390px;
-    height: 465px;
-    z-index: 3;
+   
+    height: 565px;
+    z-index: 4;
     position: absolute;
     transform: translateX(50%);
   }
@@ -1053,3 +1053,588 @@ letter-spacing: 1.28px;
 
 
 } 
+
+.s-3 {
+  position: relative;
+  width: 100%;
+  background-color: #111c13;
+  padding: 96px 48px 140px;
+  overflow: hidden;
+  z-index: 6;
+  height: 230vh;
+}
+
+
+.s3-foliage {
+  position: absolute;
+  top: -5%;
+ 
+  width: 640px;
+ 
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.s3-foliage-tl {
+  left: -5%;
+}
+
+.s3-foliage-tr {
+  right: -5%;
+}
+
+
+.s3-header {
+  position: relative;
+  z-index: 3;
+  max-width: 680px;
+  margin: 110px auto 42px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.s3-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border: 1px dashed rgba(248, 244, 235, 0.55);
+  border-radius: 4px;
+  color: #F8F4EB;
+  font-family: "Rubik Mono One", sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.s3-title {
+  color: #F8F4EB;
+  font-family: "Anton SC", sans-serif;
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.s3-subtitle {
+  color: rgba(248, 244, 235, 0.88);
+  font-family: "Rubik Mono One", sans-serif;
+  font-size: clamp(0.56rem, 0.95vw, 0.72rem);
+  line-height: 1.45;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  max-width: 540px;
+}
+
+.s3-vr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  padding: 9px 18px;
+  background-color: #f4b731;
+  color: #141414;
+  border: 1.5px solid #141414;
+  border-radius: 3px;
+  font-family: "Anton SC", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.8px;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  margin-bottom: 50px;
+}
+
+.s3-vr-btn:hover {
+  transform: translateY(-2px);
+  background-color: #ffca4b;
+}
+
+
+.extinct-stamps-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+
+.stamp-card {
+  position: relative;
+  background-color: #F8F4EB;
+  padding: 13px;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.35));
+  cursor: pointer;
+}
+
+.stamp-card::before,
+.stamp-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+
+.stamp-card::before {
+  background-image:
+    radial-gradient(circle at 0 50%, #111c13 4.5px, transparent 5px),
+    radial-gradient(circle at 100% 50%, #111c13 4.5px, transparent 5px);
+  background-size: 100% 15px;
+  background-repeat: repeat-y;
+}
+
+.stamp-card::after {
+  background-image:
+    radial-gradient(circle at 50% 0, #111c13 4.5px, transparent 5px),
+    radial-gradient(circle at 50% 100%, #111c13 4.5px, transparent 5px);
+  background-size: 15px 100%;
+  background-repeat: repeat-x;
+}
+
+
+.stamp-inner {
+  position: relative;
+  min-height: 230px;
+  padding: 20px 20px 0;
+  background-color: var(--stamp-bg, #58b847);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  overflow: hidden;
+}
+
+
+.stamp-card.is-left .stamp-inner {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.stamp-card.is-left .stamp-meta {
+  align-items: flex-end;
+}
+
+.stamp-card.is-right .stamp-inner {
+  flex-direction: row;
+  text-align: left;
+}
+
+.stamp-card.is-right .stamp-meta {
+  align-items: flex-start;
+}
+
+
+.stamp-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+    radial-gradient(circle at 75% 25%, transparent 48px, rgba(20, 20, 20, 0.22) 49px, transparent 50px),
+    radial-gradient(circle at 75% 25%, transparent 88px, rgba(20, 20, 20, 0.2) 89px, transparent 90px);
+  background-size: 34px 34px, 34px 34px, 100% 100%, 100% 100%;
+}
+
+.stamp-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+  max-width: 48%;
+}
+
+.stamp-title {
+  color: var(--stamp-title-color, #F8F4EB);
+  font-family: "Anton SC", sans-serif;
+  font-size: clamp(1.35rem, 2.7vw, 2.35rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.stamp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  background-color: #f4b731;
+  color: #141414;
+  border: 1.5px solid #141414;
+  border-radius: 3px;
+  font-family: "Anton SC", sans-serif;
+  font-size: clamp(0.7rem, 1.05vw, 0.88rem);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.stamp-btn:hover {
+  transform: translateY(-2px);
+  background-color: #ffca4b;
+}
+
+.stamp-img {
+  position: relative;
+  z-index: 2;
+  width: 52%;
+  max-height: 215px;
+  object-fit: contain;
+  align-self: flex-end;
+  pointer-events: none;
+}
+
+
+.s3-bottom-fossil {
+  position: absolute;
+  bottom: 0%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+ 
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: color-dodge;
+}
+
+
+
+
+.extinct-stamps-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+
+.stamp-card {
+  position: relative;
+  width: 100%;
+  background-color: #F8F4EB;
+  padding: 16px;
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.4));
+  cursor: pointer;
+}
+
+
+.stamp-inner {
+  position: relative;
+  width: 100%;
+  min-height: 460px;
+  padding: 28px 28px 0;
+  background-color: var(--stamp-bg, #58b847);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.stamp-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding-top: 18px;
+  max-width: 48%;
+}
+
+.stamp-title {
+  color: var(--stamp-title-color, #F8F4EB);
+  font-family: "Anton SC", sans-serif;
+  font-size: clamp(2rem, 3.8vw, 3.6rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.stamp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 20px;
+  background-color: #f4b731;
+  color: #141414;
+  border: 1.5px solid #141414;
+  border-radius: 3px;
+  font-family: "Anton SC", sans-serif;
+  font-size: clamp(0.85rem, 1.25vw, 1.1rem);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.stamp-img {
+  position: relative;
+  z-index: 2;
+  width: 220%;
+  max-height: 445px;
+  object-fit: contain;
+  align-self: flex-end;
+  pointer-events: none;
+  bottom: -20px;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .s-3 {
+    min-height: auto;
+    padding: 72px 36px 110px;
+    height: 250vh;
+  }
+
+  .s3-foliage {
+    width: 380px;
+    top: -16px;
+  }
+
+  .s3-foliage-tl {
+    display: none;
+  }
+
+  .s3-foliage-tr {
+    right: -32px;
+  }
+
+  .s3-header {
+    margin: 56px 0 36px;
+    max-width: 540px;
+    text-align: left;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .s3-title {
+    font-size: clamp(3rem, 7.5vw, 4.4rem);
+    line-height: 0.94;
+  }
+
+  .s3-subtitle {
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 100%;
+  }
+
+  .s3-vr-btn {
+    margin-top: 6px;
+    margin-bottom: 24px;
+   
+       font-size: 25px;
+  }
+
+  .extinct-stamps-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .stamp-card {
+    padding: 15px;
+  }
+
+  .stamp-inner {
+    min-height: 330px;
+    padding: 24px 24px 0;
+    align-items: stretch;
+  }
+
+  .stamp-card.is-left .stamp-inner {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+
+  .stamp-card.is-left .stamp-meta {
+    align-items: flex-end;
+  }
+
+  .stamp-card.is-right .stamp-inner {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .stamp-card.is-right .stamp-meta {
+    align-items: flex-start;
+  }
+
+  .stamp-meta {
+    padding-top: 12px;
+    max-width: 48%;
+  }
+
+  .stamp-title {
+    font-size: 60px;
+    line-height: 0.96;
+    margin-bottom: 14px;
+  }
+
+  .stamp-btn {
+    
+    font-size: 25px;
+  }
+
+  .stamp-img {
+    width: 94%;
+    max-width: none;
+    max-height: 510px;
+    bottom: -14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .s-3 {
+    min-height: auto;
+    padding: 56px 18px 80px;
+    height: 200vh;
+  }
+
+  .s3-foliage {
+    width: 255px;
+    top: -24px;
+  }
+
+  .s3-foliage-tl {
+    display: none;
+  }
+
+  .s3-foliage-tr {
+    right: -28px;
+  }
+
+  .s3-header {
+    margin: 44px 0 28px;
+    max-width: 100%;
+    text-align: left;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 110px;
+  }
+
+  .s3-title {
+    font-size: clamp(2.4rem, 11vw, 3.2rem);
+    line-height: 0.94;
+  }
+
+  .s3-subtitle {
+    font-size: 0.62rem;
+    line-height: 1.45;
+    max-width: 100%;
+  }
+
+  .s3-vr-btn {
+    margin-top: 6px;
+    margin-bottom: 18px;
+    padding: 7px 14px;
+    font-size: 20px;
+  }
+
+  .extinct-stamps-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .stamp-card {
+    padding: 12px;
+  }
+
+  .stamp-inner {
+    min-height: 245px;
+    padding: 16px 16px 0;
+    align-items: stretch;
+  }
+
+  .stamp-card.is-left .stamp-inner {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+
+  .stamp-card.is-left .stamp-meta {
+    align-items: flex-end;
+  }
+
+  .stamp-card.is-right .stamp-inner {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .stamp-card.is-right .stamp-meta {
+    align-items: flex-start;
+  }
+
+  .stamp-meta {
+    padding-top: 8px;
+    max-width: 48%;
+  }
+
+  .stamp-title {
+    
+    font-size: 30px;
+    line-height: 0.96;
+    margin-bottom: 10px;
+  }
+
+  .stamp-btn {
+    padding: 6px 12px;
+    font-size: 20px
+  }
+
+  .stamp-img {
+    width: 54%;
+   width: 140%;
+   height: 225px;
+    bottom: -10px;
+  }
+}
+
+@media (max-width: 430px) and (min-aspect-ratio: 1/2) {
+  .s-3 {
+    padding: 48px 14px 68px;
+  }
+
+  .s3-foliage {
+    width: 225px;
+    top: -10px;
+    right: -24px;
+  }
+
+  .s3-header {
+    margin: 34px 0 22px;
+    gap: 8px;
+  }
+
+  .stamp-inner {
+    min-height: 220px;
+    padding: 14px 14px 0;
+  }
+
+  .stamp-title {
+    font-size: 1.45rem;
+  }
+
+  .stamp-img {
+   height: 200px;
+  }
+}

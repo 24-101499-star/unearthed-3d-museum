@@ -13,7 +13,7 @@
 <body>
 <header class="navbar">
     <a href="#" class="brand">
-      <img src="img/Object.png" alt="">
+      <img src="img/Object.png" alt="UNEARTHED Logo">
     </a>
 
     <nav class="nav-links">
@@ -25,6 +25,7 @@
     </nav>
 
     <div class="nav-actions">
+      <a href="#vr" class="vr-btn desktop-vr-btn">EXPLORE IN VR</a>
       <button type="button" class="burger-btn" aria-label="Toggle Menu" aria-expanded="false">
         <span class="burger-line line-1"></span>
         <span class="burger-line line-2"></span>
@@ -58,14 +59,32 @@
           <span class="menu-label">CONTACT US</span>
         </a>
       </nav>
-      <a href="#vr" class="mobile-vr-cta" role="button">EXPLORE IN VR ↗</a>
+      <a href="#" class="mobile-vr-cta"role="button">EXPLORE IN VR ↗</a>
     </div>
   </aside>
 
   <main>
     <section class="s-1">
 
-
+       HTML
+<div class="badge-360" id="badge360" role="button" tabindex="0" aria-label="Explore in 3D 360 degrees">
+  <svg class="badge-ring-svg" viewBox="0 0 192 192" width="192" height="192" aria-hidden="true">
+    <defs>
+      <path id="badgeCirclePath" d="M 96, 96 m -74, 0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0" />
+    </defs>
+    <circle cx="96" cy="96" r="95.5" fill="var(--color-navy, #020617)" stroke="var(--color-amber, #F3AC21)" stroke-width="1.5" />
+    <circle cx="96" cy="96" r="54" fill="none" stroke="var(--color-amber, #F3AC21)" stroke-width="1.2" opacity="0.85" />
+    <text fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.6">
+      <textPath href="#badgeCirclePath" startOffset="0%">
+        UNEARTHED • EXPLORE IN 3D • UNEARTHED • EXPLORE IN 3D •
+      </textPath>
+    </text>
+  </svg>
+  <div class="badge-center">
+    <span class="badge-deg">360°</span>
+    <span class="badge-sub">DISCOVER</span>
+  </div>
+</div>
         <div class="hero-caption">
         <p class="caption-text">
           STEP INTO THE MESOZOIC ERA.<br>
@@ -109,7 +128,89 @@
   </model-viewer>
 </div>
     </section>
+
+     <section class="s-2" >
+     <h2>200 MILLION <br>YEARS OF EVOLUTION</h2>
+    <div class="evo-detail-block">
+  <div class="evo-detail-left">
+    <img src="img/Gemini_Generated_Image_pruokupruokupruo 1.png" alt="Pterosaur" class="evo-air-img">
+    <p class="evo-detail-copy">
+      SOARING ABOVE<br>
+      ANCIENT<br><br>
+      COASTLINES AND<br>
+      PREHISTORIC<br>
+      FORESTS, FLYING<br>
+      REPTILES ADAPTED<br>
+      LIGHT HOLLOW BONES<br>
+      AND WIDE WINGS TO<br>
+      GLIDE ACROSS<br>
+      SHIFTING SKIES.
+    </p>
+  </div>
+
+  <div class="evo-detail-center">
+    <p class="evo-detail-copy">
+      FROM EARLY<br>
+      TRIASSIC<br>
+      PIONEERS TO THE<br>
+      GIANTS OF THE<br>
+      CRETACEOUS,<br>
+      PREHISTORIC LIFE<br><br>
+      EVOLVED ACROSS<br>
+      LAND, AIR, AND<br>
+      DEEP OCEANS OVER<br>
+      MILLIONS OF<br>
+      YEARS.<br>
+      MARINE REPTILE<br>
+      HABITATS AND
+    </p>
+
+    <div class="evo-marine-box">
+      <img src="img/Gemini_Generated_Image_x9dzgrx9dzgrx9dz 1.png" alt="Marine Reptile 1" class="evo-marine-img">
+    </div>
+  </div>
+
+  <div class="evo-detail-right">
+    <p class="evo-detail-copy">
+      ANCIENT SEAWAYS<br>
+      THRIVED WITH<br>
+      LIFE, ADAPTING<br>
+      TO EVER-<br>
+      CHANGING<br>
+      ENVIRONMENTAL<br>
+      CONDITIONS.
+    </p>
+  </div>
+</div>
+
+<div class="s2-mammoth-abs">
+      <model-viewer class="model-viewer"
+        id="s2-mammoth-viewer"
+        src="mammoth.glb"
+        alt="Mammoth Specimen 3D"
+        autoplay
+        camera-controls
+        touch-action="pan-y"
+        interaction-prompt="none"
+        disable-zoom
+        disable-pan
+        camera-orbit="15deg 80deg 85%"
+        shadow-intensity="1"
+        tone-mapping="aces"
+        exposure="1"
+        ar
+         scale="8.2 8.2 8.2"
+        ar-modes="webxr scene-viewer quick-look">
+        <div slot="progress-bar" style="display: none;"></div>
+        <button slot="ar-button" style="display: none;"></button>
+      </model-viewer>
+    </div>
+  </section>
+
+
   </main>
+
+ 
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>

@@ -23,6 +23,7 @@ window.addEventListener("DOMContentLoaded", () => {
   const heroCaption = document.querySelector(".hero-caption");
   const captionTextEl = document.querySelector(".caption-text");
   const scrollCueEl = document.querySelector(".scroll-cue");
+  const desktopVrBtn = document.querySelector(".desktop-vr-btn");
 
   const burgerBtn = document.querySelector(".burger-btn");
   const mobileMenu = document.querySelector(".mobile-menu");
@@ -38,7 +39,28 @@ window.addEventListener("DOMContentLoaded", () => {
   let scrollIdleTimer = null;
   let virtualScroll = 0;
   let isMenuOpen = false;
+  let isDinoDragging = false;
 
+  // ===== تشغيل Lenis لو محمل في الصفحة بدون أخطاء =====
+  let lenis = null;
+  if (typeof Lenis !== "undefined") {
+    lenis = new Lenis({
+      lerp: 0.08,
+      smoothWheel: true
+    });
+
+    if (typeof ScrollTrigger !== "undefined") {
+      lenis.on("scroll", ScrollTrigger.update);
+    }
+
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // ===== النافبار مع السكرول =====
   function activateNavOnScroll() {
     if (!navbar || isMenuOpen) return;
     clearTimeout(scrollIdleTimer);
@@ -103,6 +125,7 @@ window.addEventListener("DOMContentLoaded", () => {
     { passive: true }
   );
 
+  // ===== تأثير Scramble للنصوص =====
   function scrambleText(element, finalText, duration = 0.35, onDone = null) {
     if (!element) return;
     if (element._scrambleTween) element._scrambleTween.kill();
@@ -140,6 +163,7 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // ===== تفاعل حروف UNEARTHED =====
   let activeChars = [];
   let charStates = [];
   let scatterTween = null;
@@ -366,6 +390,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // ===== روابط النافبار في الديسكتوب =====
   navItems.forEach((item) => {
     const targetEl = item.querySelector(".nav-text") || item;
     const originalLabel = targetEl.textContent.trim();
@@ -389,6 +414,22 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  if (desktopVrBtn) {
+    desktopVrBtn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      if (dinoViewer) {
+        try {
+          if (dinoViewer.canActivateAR && typeof dinoViewer.activateAR === "function") {
+            await dinoViewer.activateAR();
+          } else if (typeof dinoViewer.requestFullscreen === "function") {
+            await dinoViewer.requestFullscreen();
+          }
+        } catch (_) {}
+      }
+    });
+  }
+
+  // ===== كتابة الكابشن + زرار SCROLL TO EXPLORE =====
   if (heroCaption && captionTextEl) {
     const rawLines = captionTextEl.innerHTML
       .replace(/<br\s*\/?>/gi, "\n")
@@ -482,6 +523,26 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // ===== النزول للسكشن اللي بعده عند الضغط على [ SCROLL TO EXPLORE ↓ ] =====
+  if (scrollCueEl) {
+    scrollCueEl.addEventListener("click", (e) => {
+      e.preventDefault();
+      const href = scrollCueEl.getAttribute("href");
+      const targetSection =
+        (href && href !== "#" ? document.querySelector(href) : null) ||
+        document.querySelector(".s-2");
+
+      if (targetSection) {
+        if (lenis) {
+          lenis.scrollTo(targetSection, { duration: 1.1 });
+        } else {
+          targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+  }
+
+  // ===== قفل حواف الشاشة للتيريكس + التوجيه الأمامي =====
   if (dinoViewer) {
     let hasUserInteracted = false;
     let isEdgeLocked = false;
@@ -524,6 +585,7 @@ window.addEventListener("DOMContentLoaded", () => {
       "pointerdown",
       (e) => {
         if (isMenuOpen) return;
+        isDinoDragging = true;
         if (isNearScreenEdge(e.clientX)) {
           lockOrbitAtEdge();
           e.preventDefault();
@@ -564,43 +626,61 @@ window.addEventListener("DOMContentLoaded", () => {
       { passive: true }
     );
 
-    window.addEventListener("pointerup", () => { isEdgeLocked = false; }, { passive: true });
-    window.addEventListener("pointercancel", () => { isEdgeLocked = false; }, { passive: true });
+    const releaseDinoDrag = () => {
+      isEdgeLocked = false;
+      isDinoDragging = false;
+    };
+
+    window.addEventListener("pointerup", releaseDinoDrag, { passive: true });
+    window.addEventListener("pointercancel", releaseDinoDrag, { passive: true });
   }
 
+  // ===== حركة GSAP الخاصة بالدايناصور =====
   if (dinoWrapper) {
-    gsap.set(dinoWrapper, { xPercent: -50 });
+    gsap.set(dinoWrapper, { xPercent: -50, y: 0, scale: 1 });
 
-    gsap.from(dinoWrapper, {
-      y: isMobile ? 140 : 240,
-      opacity: 0,
-      duration: isMobile ? 0.95 : 1.35,
-      ease: "expo.out",
-      delay: 0.65
-    });
+    gsap.fromTo(
+      dinoWrapper,
+      {
+        y: isMobile ? 120 : 210,
+        opacity: 0
+      },
+      {
+        y: 0,
+        opacity: 1,
+        duration: isMobile ? 0.9 : 1.25,
+        ease: "expo.out",
+        delay: 0.45,
+        clearProps: "opacity",
+        onComplete: () => {
+          gsap.to(dinoWrapper, {
+            y: isMobile ? -6 : -10,
+            scale: 1.012,
+            duration: 2.2,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+            paused: isDinoDragging
+          });
+        }
+      }
+    );
 
     if (!isTouchDevice) {
       const dinoX = gsap.quickTo(dinoWrapper, "x", { duration: 0.45, ease: "power3.out" });
-      const dinoY = gsap.quickTo(dinoWrapper, "y", { duration: 0.45, ease: "power3.out" });
       const dinoRot = gsap.quickTo(dinoWrapper, "rotationZ", { duration: 0.45, ease: "power3.out" });
-      const dinoScale = gsap.quickTo(dinoWrapper, "scale", { duration: 0.5, ease: "power2.out" });
 
       document.addEventListener("mousemove", (e) => {
-        if (isMenuOpen) return;
+        if (isMenuOpen || isDinoDragging) return;
         const normX = (e.clientX / window.innerWidth) * 2 - 1;
-        const normY = (e.clientY / window.innerHeight) * 2 - 1;
-        const centerProximity = 1 - Math.min(Math.hypot(normX, normY), 1);
-
-        dinoX(normX * 55);
-        dinoY(normY * 25);
-        dinoRot(normX * 4);
-        dinoScale(1 + centerProximity * 0.1);
+        dinoX(normX * 38);
+        dinoRot(normX * 2.5);
       });
     }
 
     if (typeof ScrollTrigger !== "undefined") {
       gsap.to(dinoWrapper, {
-        yPercent: isMobile ? 20 : 32,
+        yPercent: isMobile ? 14 : 22,
         ease: "none",
         scrollTrigger: {
           trigger: ".s-1",
@@ -610,6 +690,39 @@ window.addEventListener("DOMContentLoaded", () => {
         }
       });
     }
+  }
+
+  // ===== دايرة 360° DISCOVER =====
+  const badge360 = document.getElementById("badge360") || document.querySelector(".badge-360");
+  const badgeRingSvg = badge360 ? badge360.querySelector(".badge-ring-svg") : null;
+
+  if (badge360) {
+    if (badgeRingSvg) {
+      gsap.to(badgeRingSvg, {
+        rotation: 360,
+        duration: 18,
+        repeat: -1,
+        ease: "none"
+      });
+    }
+
+    badge360.addEventListener("mouseenter", () => {
+      gsap.to(badge360, { scale: 1.08, duration: 0.3, ease: "back.out(1.8)" });
+    });
+
+    badge360.addEventListener("mouseleave", () => {
+      gsap.to(badge360, { scale: 1, duration: 0.3, ease: "power2.out" });
+    });
+
+    badge360.addEventListener("click", () => {
+      if (dinoViewer) {
+        const currentOrbit = dinoViewer.getAttribute("camera-orbit") || "0deg 82deg 80%";
+        const parts = currentOrbit.trim().split(/\s+/);
+        const currentAzimuth = parseFloat(parts[0]) || 0;
+        parts[0] = `${currentAzimuth + 45}deg`;
+        dinoViewer.setAttribute("camera-orbit", parts.join(" "));
+      }
+    });
   }
 
   // ===== البرجر مينو =====
@@ -682,7 +795,7 @@ window.addEventListener("DOMContentLoaded", () => {
       menuTl.reverse();
     };
 
-    const toggleMenu = (e) => {
+    burgerBtn.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
       if (isMenuOpen) {
@@ -690,24 +803,14 @@ window.addEventListener("DOMContentLoaded", () => {
       } else {
         openMenu();
       }
-    };
-
-    burgerBtn.addEventListener("click", toggleMenu);
+    });
 
     mobileNavItems.forEach((item) => {
       item.addEventListener("click", (e) => {
         e.preventDefault();
+        e.stopPropagation();
         mobileNavItems.forEach((el) => el.classList.remove("active"));
         item.classList.add("active");
-
-        const newTitle = item.getAttribute("data-title");
-        if (heroTitle && newTitle) {
-          heroTitle.textContent = newTitle;
-          activeChars = [];
-          scrambleText(heroTitle, newTitle, 0.55, () => {
-            initTitleInteractions(false);
-          });
-        }
         closeMenu();
       });
     });
@@ -718,7 +821,6 @@ window.addEventListener("DOMContentLoaded", () => {
         closeMenu();
 
         if (dinoViewer) {
-          dinoViewer.scrollIntoView({ behavior: "smooth", block: "center" });
           try {
             if (dinoViewer.canActivateAR && typeof dinoViewer.activateAR === "function") {
               await dinoViewer.activateAR();
@@ -736,13 +838,380 @@ window.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-});
-mobileNavItems.forEach((item) => {
-      item.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        mobileNavItems.forEach((el) => el.classList.remove("active"));
-        item.classList.add("active");
-        closeMenu();
+
+  // ===== حركة GSAP لسيكشن .s-2 =====
+  if (typeof ScrollTrigger !== "undefined") {
+    const s2Section = document.querySelector(".s-2");
+    const s2Title = document.querySelector(".s-2 h2");
+    const s2Left = document.querySelector(".evo-detail-left");
+    const s2Center = document.querySelector(".evo-detail-center");
+    const s2Right = document.querySelector(".evo-detail-right");
+    const s2AirImg = document.querySelector(".evo-air-img");
+    const s2MarineImg = document.querySelector(".evo-marine-img");
+    const s2MammothAbs = document.querySelector(".s2-mammoth-abs");
+
+    if (s2Section && s2Title) {
+      gsap.from(s2Title, {
+        y: isMobile ? 22 : 36,
+        opacity: 0,
+        duration: 0.65,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: s2Section,
+          start: "top 82%",
+          once: true
+        }
       });
+    }
+
+    const s2Cols = [s2Left, s2Center, s2Right].filter(Boolean);
+    if (s2Section && s2Cols.length) {
+      gsap.from(s2Cols, {
+        y: isMobile ? 20 : 32,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.12,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: ".evo-detail-block",
+          start: "top 80%",
+          once: true
+        }
+      });
+    }
+
+    if (s2AirImg) {
+      gsap.to(s2AirImg, {
+        y: -6,
+        x: 4,
+        duration: 2.2,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+    }
+
+    if (s2MarineImg) {
+      gsap.to(s2MarineImg, {
+        x: 6,
+        duration: 2.5,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+    }
+
+    if (s2Section && s2MammothAbs) {
+      gsap.fromTo(
+        s2MammothAbs,
+        {
+          opacity: 0,
+          x: isMobile ? 0 : 36
+        },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          clearProps: "opacity",
+          scrollTrigger: {
+            trigger: s2Section,
+            start: "top 78%",
+            once: true
+          }
+        }
+      );
+    }
+  }
+});
+
+const eraButtons = document.querySelectorAll(".evo-era-btn");
+const eraPanels = document.querySelectorAll("[data-era-panel]");
+const mammothViewer = document.getElementById("s2-mammoth-viewer");
+const s2MammothBox = document.querySelector(".s2-mammoth-abs");
+const s2AirImg = document.querySelector(".evo-air-img");
+const s2MarineImg = document.querySelector(".evo-marine-img");
+const s2SectionEl = document.querySelector(".s-2");
+
+let activeEraTween = null;
+
+function runInteractiveEraGSAP(selectedEra, orbitValue) {
+  if (activeEraTween) {
+    activeEraTween.kill();
+  }
+
+  eraButtons.forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-era") === selectedEra);
+  });
+
+  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+  activeEraTween = tl;
+
+  eraPanels.forEach((panel) => {
+    const panelEra = panel.getAttribute("data-era-panel");
+    panel.classList.remove("is-dimmed", "is-highlighted");
+
+    if (selectedEra === "all") {
+      tl.to(
+        panel,
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 0.35,
+          clearProps: "transform"
+        },
+        0
+      );
+    } else if (panelEra === selectedEra) {
+      panel.classList.add("is-highlighted");
+      tl.to(
+        panel,
+        {
+          opacity: 1,
+          scale: 1.02,
+          duration: 0.35
+        },
+        0
+      );
+    } else {
+      panel.classList.add("is-dimmed");
+      tl.to(
+        panel,
+        {
+          opacity: 0.35,
+          scale: 0.985,
+          duration: 0.35
+        },
+        0
+      );
+    }
+  });
+
+  if (mammothViewer && orbitValue) {
+    mammothViewer.setAttribute("camera-orbit", orbitValue);
+  }
+
+  if (s2MammothBox) {
+    s2MammothBox.classList.toggle("is-focused", selectedEra === "ice");
+    tl.fromTo(
+      s2MammothBox,
+      { opacity: 0.75 },
+      {
+        opacity: 1,
+        duration: 0.45,
+        clearProps: "opacity"
+      },
+      0
+    );
+  }
+}
+
+eraButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const era = btn.getAttribute("data-era") || "all";
+    const orbit = btn.getAttribute("data-orbit") || "15deg 80deg 85%";
+    runInteractiveEraGSAP(era, orbit);
+  });
+});
+
+eraPanels.forEach((panel) => {
+  const panelEra = panel.getAttribute("data-era-panel");
+  const matchingBtn = document.querySelector(`.evo-era-btn[data-era="${panelEra}"]`);
+  const matchingOrbit = matchingBtn ? matchingBtn.getAttribute("data-orbit") : null;
+
+  panel.addEventListener("click", () => {
+    runInteractiveEraGSAP(panelEra, matchingOrbit);
+  });
+
+  if (!isTouchDevice) {
+    const setX = gsap.quickTo(panel, "x", { duration: 0.35, ease: "power2.out" });
+    const setY = gsap.quickTo(panel, "y", { duration: 0.35, ease: "power2.out" });
+
+    panel.addEventListener("mousemove", (e) => {
+      const rect = panel.getBoundingClientRect();
+      const relX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const relY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      setX(relX * 8);
+      setY(relY * 6);
     });
+
+    panel.addEventListener("mouseleave", () => {
+      setX(0);
+      setY(0);
+    });
+  }
+});
+
+if (!isTouchDevice) {
+  [s2AirImg, s2MarineImg].filter(Boolean).forEach((imgEl, idx) => {
+    const imgX = gsap.quickTo(imgEl, "x", { duration: 0.3, ease: "power2.out" });
+    const imgY = gsap.quickTo(imgEl, "y", { duration: 0.3, ease: "power2.out" });
+    const imgRot = gsap.quickTo(imgEl, "rotation", { duration: 0.3, ease: "power2.out" });
+
+    imgEl.addEventListener("mousemove", (e) => {
+      const rect = imgEl.getBoundingClientRect();
+      const relX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const relY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      imgX(relX * (idx === 0 ? 12 : 14));
+      imgY(relY * 8);
+      imgRot(relX * (idx === 0 ? 5 : -4));
+    });
+
+    imgEl.addEventListener("mouseleave", () => {
+      imgX(0);
+      imgY(0);
+      imgRot(0);
+    });
+  });
+}
+
+if (s2SectionEl) {
+  s2SectionEl.addEventListener("dblclick", () => {
+    runInteractiveEraGSAP("all", "15deg 80deg 85%");
+  });
+}
+if (typeof ScrollTrigger !== "undefined") {
+  const s2Section = document.querySelector(".s-2");
+  const s2Title = document.querySelector(".s-2 h2");
+  const s2Left = document.querySelector(".evo-detail-left");
+  const s2Center = document.querySelector(".evo-detail-center");
+  const s2Right = document.querySelector(".evo-detail-right");
+  const s2AirImg = document.querySelector(".evo-air-img");
+  const s2MarineImg = document.querySelector(".evo-marine-img");
+  const s2MammothAbs = document.querySelector(".s2-mammoth-abs");
+
+  // 1. كشف تحريري للعنوان من الأسفل مع clip-path
+  if (s2Section && s2Title) {
+    gsap.fromTo(
+      s2Title,
+      {
+        yPercent: isMobile ? 45 : 70,
+        opacity: 0,
+        clipPath: "inset(0% 0% 100% 0%)"
+      },
+      {
+        yPercent: 0,
+        opacity: 1,
+        clipPath: "inset(0% 0% 0% 0%)",
+        duration: 0.85,
+        ease: "power4.out",
+        clearProps: "transform,opacity,clipPath",
+        scrollTrigger: {
+          trigger: s2Section,
+          start: "top 82%",
+          once: true
+        }
+      }
+    );
+  }
+
+  // 2. دخول متتابع للأعمدة الثلاثة بعمق وإمالة خفيفة
+  const s2Cols = [s2Left, s2Center, s2Right].filter(Boolean);
+  if (s2Cols.length) {
+    gsap.fromTo(
+      s2Cols,
+      {
+        y: isMobile ? 28 : 48,
+        skewY: isMobile ? 0 : 2,
+        opacity: 0
+      },
+      {
+        y: 0,
+        skewY: 0,
+        opacity: 1,
+        duration: 0.75,
+        stagger: 0.14,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: ".evo-detail-block",
+          start: "top 80%",
+          once: true
+        }
+      }
+    );
+  }
+
+  // 3. حركة طيران ناعمة للـ Pterosaur (الزاحف الطائر)
+  if (s2AirImg) {
+    gsap.to(s2AirImg, {
+      y: -8,
+      x: 6,
+      rotation: 2,
+      duration: 2.4,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut"
+    });
+  }
+
+  // 4. حركة انسيابية للـ Marine Reptile (الكائن البحري)
+  if (s2MarineImg) {
+    gsap.to(s2MarineImg, {
+      x: 8,
+      y: 3,
+      rotation: -1.5,
+      duration: 2.8,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut"
+    });
+  }
+
+  // 5. دخول لموديل الماموث + Parallax خفيف مرتبط بالسكرول مع الحفاظ على translateY(-50%)
+  if (s2Section && s2MammothAbs) {
+    gsap.fromTo(
+      s2MammothAbs,
+      {
+        opacity: 0,
+        x: isMobile ? 0 : 45
+      },
+      {
+        opacity: 1,
+        x: 0,
+        duration: 0.9,
+        ease: "power3.out",
+        clearProps: "opacity",
+        scrollTrigger: {
+          trigger: s2Section,
+          start: "top 80%",
+          once: true
+        }
+      }
+    );
+
+    gsap.to(s2MammothAbs, {
+      y: isMobile ? -14 : -28,
+      ease: "none",
+      scrollTrigger: {
+        trigger: s2Section,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: isMobile ? 0.45 : 0.85
+      }
+    });
+  }
+}
+
+
+const s2MammothViewer =
+  document.getElementById("s2-mammoth-viewer") ||
+  document.querySelector(".s2-mammoth-abs model-viewer");
+
+if (s2MammothViewer) {
+  const setMobileFrontOrbit = () => {
+    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    s2MammothViewer.cameraOrbit = "0deg 82deg 85%";
+    if (typeof s2MammothViewer.jumpCameraToGoal === "function") {
+      s2MammothViewer.jumpCameraToGoal();
+    }
+  };
+
+  if (s2MammothViewer.loaded) {
+    setMobileFrontOrbit();
+  }
+  s2MammothViewer.addEventListener("load", setMobileFrontOrbit);
+  window.addEventListener("resize", setMobileFrontOrbit, { passive: true });
+}

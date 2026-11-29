@@ -37,8 +37,6 @@ window.addEventListener("DOMContentLoaded", () => {
 
   const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&#%*";
 
-  let scrollIdleTimer = null;
-  let virtualScroll = 0;
   let isMenuOpen = false;
   let isDinoDragging = false;
 
@@ -62,64 +60,18 @@ window.addEventListener("DOMContentLoaded", () => {
     gsap.ticker.lagSmoothing(0);
   }
 
-  function hideNavOnScroll() {
-    if (!navbar || isMenuOpen) return;
-    clearTimeout(scrollIdleTimer);
-    navbar.classList.add("is-clear-glass");
-
-    scrollIdleTimer = setTimeout(() => {
-      const currentY = window.scrollY || virtualScroll;
-      if (!navbar.matches(":hover") && currentY > 25 && !isMenuOpen) {
-        gsap.to(navbar, {
-          y: -130,
-          autoAlpha: 0,
-          duration: 0.35,
-          ease: "power2.inOut",
-          overwrite: "auto"
-        });
-      }
-    }, 350);
-  }
-
-  function resetNavToTop() {
+  function syncNavbarState() {
     if (!navbar) return;
-    clearTimeout(scrollIdleTimer);
-    navbar.classList.remove("is-clear-glass");
-    gsap.to(navbar, {
-      y: 0,
-      autoAlpha: 1,
-      duration: 0.3,
-      ease: "power2.out",
-      overwrite: "auto"
-    });
+    gsap.set(navbar, { y: 0, autoAlpha: 1, overwrite: "auto" });
+    if (window.scrollY > 25) {
+      navbar.classList.add("is-clear-glass");
+    } else {
+      navbar.classList.remove("is-clear-glass");
+    }
   }
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (window.scrollY <= 25) {
-        virtualScroll = 0;
-        resetNavToTop();
-      } else {
-        hideNavOnScroll();
-      }
-    },
-    { passive: true }
-  );
-
-  window.addEventListener(
-    "wheel",
-    (e) => {
-      if (window.scrollY > 25) return;
-      virtualScroll = Math.max(0, virtualScroll + e.deltaY);
-      if (virtualScroll <= 25) {
-        resetNavToTop();
-      } else {
-        hideNavOnScroll();
-      }
-    },
-    { passive: true }
-  );
+  syncNavbarState();
+  window.addEventListener("scroll", syncNavbarState, { passive: true });
 
   function scrambleText(element, finalText, duration = 0.35, onDone = null) {
     if (!element) return;
@@ -1329,6 +1281,115 @@ window.addEventListener("DOMContentLoaded", () => {
       );
     }
 
+    const s4Section = document.querySelector(".s-4");
+    const aboutSkeleton = document.querySelector(".about-skeleton-img");
+    const aboutTitleLines = document.querySelectorAll(".about-title span");
+    const aboutPoints = document.querySelectorAll(".about-points li");
+    const aboutMarineImgs = document.querySelectorAll(".about-marine-img");
+
+    if (s4Section && aboutSkeleton) {
+      gsap.set(aboutSkeleton, { scaleX: -1 });
+
+      gsap.fromTo(
+        aboutSkeleton,
+        { y: isMobile ? 16 : 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.85,
+          ease: "power3.out",
+          clearProps: "opacity",
+          scrollTrigger: {
+            trigger: s4Section,
+            start: "top 80%",
+            once: true
+          }
+        }
+      );
+
+      gsap.to(aboutSkeleton, {
+        y: isMobile ? -10 : -20,
+        ease: "none",
+        scrollTrigger: {
+          trigger: s4Section,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: smoothScrub
+        }
+      });
+    }
+
+    if (s4Section && aboutTitleLines.length) {
+      gsap.fromTo(
+        aboutTitleLines,
+        { y: 26, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: s4Section,
+            start: "top 78%",
+            once: true
+          }
+        }
+      );
+    }
+
+    if (s4Section && aboutPoints.length) {
+      gsap.fromTo(
+        aboutPoints,
+        { y: 16, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".about-points",
+            start: "top 82%",
+            once: true
+          }
+        }
+      );
+    }
+
+    if (s4Section && aboutMarineImgs.length) {
+      gsap.fromTo(
+        aboutMarineImgs,
+        { y: 14, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.14,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".about-marine-pair",
+            start: "top 85%",
+            once: true
+          }
+        }
+      );
+
+      gsap.to(aboutMarineImgs, {
+        x: isMobile ? -8 : -16,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".about-marine-pair",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: smoothScrub
+        }
+      });
+    }
+
     if (s3Section && s3BottomFossil) {
       gsap.set(s3BottomFossil, { xPercent: -50, y: 0, opacity: 1 });
 
@@ -1363,7 +1424,6 @@ window.addEventListener("DOMContentLoaded", () => {
       });
     }
   }
-})
-;
+});
 
 

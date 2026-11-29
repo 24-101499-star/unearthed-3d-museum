@@ -11,6 +11,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   const isMobile = window.matchMedia("(max-width: 767px)").matches;
+  const isTablet = window.matchMedia("(min-width: 768px) and (max-width: 1024px)").matches;
   const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
   const smoothScrub = isMobile ? 0.75 : 1.35;
 
@@ -1288,7 +1289,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const aboutMarineImgs = document.querySelectorAll(".about-marine-img");
 
     if (s4Section && aboutSkeleton) {
-      gsap.set(aboutSkeleton, { scaleX: -1 });
+      gsap.set(aboutSkeleton, { scaleX: isTablet ? -1 : 1 });
 
       gsap.fromTo(
         aboutSkeleton,
@@ -1424,6 +1425,300 @@ window.addEventListener("DOMContentLoaded", () => {
       });
     }
   }
+  
 });
 
+(() => {
+  const skeleton = document.querySelector(".about-skeleton-img");
+  if (!skeleton || typeof gsap === "undefined") return;
 
+  const mq = window.matchMedia("(max-width: 767px)");
+
+  const applyMobileFlip = () => {
+    gsap.set(skeleton, {
+      scaleX: mq.matches ? -1 : 1,
+      overwrite: "auto"
+    });
+  };
+
+  applyMobileFlip();
+
+  if (typeof ScrollTrigger !== "undefined") {
+    ScrollTrigger.addEventListener("refresh", applyMobileFlip);
+  }
+
+  if (typeof mq.addEventListener === "function") {
+    mq.addEventListener("change", applyMobileFlip);
+  } else {
+    window.addEventListener("resize", applyMobileFlip, { passive: true });
+  }
+})();
+(() => {
+  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+
+  const s5Section = document.querySelector(".s-5");
+  if (!s5Section) return;
+
+  const isMobileNow = window.matchMedia("(max-width: 767px)").matches;
+  const xrTitleLines = s5Section.querySelectorAll(".xr-title span");
+  const xrDescItems = s5Section.querySelectorAll(".xr-desc-list li");
+  const xrCtaBtn = s5Section.querySelector(".xr-cta-btn, #xrExploreBtn");
+
+  gsap.fromTo(
+    s5Section,
+    { backgroundPosition: "center 58%" },
+    {
+      backgroundPosition: "center 42%",
+      ease: "none",
+      scrollTrigger: {
+        trigger: s5Section,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: isMobileNow ? 0.75 : 1.35
+      }
+    }
+  );
+
+  if (xrTitleLines.length) {
+    gsap.fromTo(
+      xrTitleLines,
+      { y: isMobileNow ? 20 : 32, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: s5Section,
+          start: "top 80%",
+          once: true
+        }
+      }
+    );
+  }
+
+  if (xrDescItems.length) {
+    gsap.fromTo(
+      xrDescItems,
+      { y: isMobileNow ? 14 : 18, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.6,
+        stagger: 0.08,
+        delay: 0.12,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: s5Section,
+          start: "top 78%",
+          once: true
+        }
+      }
+    );
+  }
+
+  if (xrCtaBtn) {
+    gsap.fromTo(
+      xrCtaBtn,
+      { y: 14, opacity: 0, scale: 0.96 },
+      {
+        y: 0,
+        opacity: 1,
+        scale: 1,
+        duration: 0.55,
+        delay: 0.22,
+        ease: "back.out(1.5)",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: s5Section,
+          start: "top 78%",
+          once: true
+        }
+      }
+    );
+  }
+})();
+(() => {
+  if (typeof gsap === "undefined") return;
+
+  const s6Section = document.querySelector(".s-6");
+  if (!s6Section) return;
+
+  const isMobileNow = window.matchMedia("(max-width: 767px)").matches;
+  const faqTitleLines = s6Section.querySelectorAll(".faq-title span");
+  const faqItems = Array.from(s6Section.querySelectorAll(".faq-item"));
+
+  if (typeof ScrollTrigger !== "undefined") {
+    if (faqTitleLines.length) {
+      gsap.fromTo(
+        faqTitleLines,
+        { y: isMobileNow ? 18 : 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: s6Section,
+            start: "top 82%",
+            once: true
+          }
+        }
+      );
+    }
+
+    if (faqItems.length) {
+      gsap.fromTo(
+        faqItems,
+        { y: isMobileNow ? 16 : 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".faq-list",
+            start: "top 84%",
+            once: true
+          }
+        }
+      );
+    }
+  }
+
+  function animateFaqItem(item, open, instant = false) {
+    const trigger = item.querySelector(".faq-trigger");
+    const arrow = item.querySelector(".faq-arrow");
+    const ansLines = item.querySelector(".faq-ans-lines");
+    const paragraphs = item.querySelectorAll(".faq-ans-p");
+    const btnBox = item.querySelector(".faq-btn-box");
+    const sideNote = item.querySelector(".faq-side-note");
+
+    item.classList.toggle("is-open", open);
+    if (trigger) trigger.setAttribute("aria-expanded", String(open));
+    if (arrow) arrow.textContent = open ? "↘" : "↗";
+
+    if (ansLines) {
+      gsap.killTweensOf(ansLines);
+      if (open) {
+        ansLines.style.display = "flex";
+        gsap.fromTo(
+          ansLines,
+          { opacity: 0, y: instant ? 0 : 10 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: instant ? 0 : 0.36,
+            ease: "power2.out",
+            clearProps: "transform"
+          }
+        );
+      } else {
+        gsap.to(ansLines, {
+          opacity: 0,
+          y: 6,
+          duration: instant ? 0 : 0.22,
+          ease: "power2.in",
+          onComplete: () => {
+            if (!item.classList.contains("is-open")) {
+              ansLines.style.display = "none";
+            }
+          }
+        });
+      }
+    }
+
+    if (paragraphs.length && open && !instant) {
+      gsap.killTweensOf(paragraphs);
+      gsap.fromTo(
+        paragraphs,
+        { opacity: 0, y: 8 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.32,
+          stagger: 0.07,
+          delay: 0.06,
+          ease: "power2.out",
+          clearProps: "transform"
+        }
+      );
+    }
+
+    if (btnBox) {
+      gsap.killTweensOf(btnBox);
+      if (open) {
+        btnBox.style.display = "inline-flex";
+        gsap.fromTo(
+          btnBox,
+          { opacity: 0, scale: instant ? 1 : 0.94 },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: instant ? 0 : 0.3,
+            delay: instant ? 0 : 0.08,
+            ease: "back.out(1.6)"
+          }
+        );
+      } else {
+        gsap.to(btnBox, {
+          opacity: 0,
+          scale: 0.95,
+          duration: instant ? 0 : 0.18,
+          onComplete: () => {
+            if (!item.classList.contains("is-open")) {
+              btnBox.style.display = "none";
+            }
+          }
+        });
+      }
+    }
+
+    if (sideNote) {
+      gsap.killTweensOf(sideNote);
+      gsap.to(sideNote, {
+        opacity: open ? 1 : 0,
+        y: open ? 0 : 6,
+        duration: instant ? 0 : 0.25,
+        ease: "power2.out"
+      });
+    }
+  }
+
+  faqItems.forEach((item) => {
+    animateFaqItem(item, item.classList.contains("is-open"), true);
+
+    const trigger = item.querySelector(".faq-trigger");
+    if (!trigger) return;
+
+    trigger.addEventListener("click", (e) => {
+      const clickedBtnBox = e.target.closest(".faq-btn-box");
+      if (clickedBtnBox) {
+        e.stopPropagation();
+        const selector = clickedBtnBox.getAttribute("data-target");
+        const targetEl = selector ? document.querySelector(selector) : null;
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+
+      const willOpen = !item.classList.contains("is-open");
+
+      faqItems.forEach((other) => {
+        if (other !== item && other.classList.contains("is-open")) {
+          animateFaqItem(other, false);
+        }
+      });
+
+      animateFaqItem(item, willOpen);
+    });
+  });
+})();

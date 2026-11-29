@@ -1722,3 +1722,94 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   });
 })();
+(() => {
+  if (typeof gsap === "undefined") return;
+
+  const footer = document.querySelector(".site-footer");
+  if (!footer) return;
+
+  const isMobileNow = window.matchMedia("(max-width: 767px)").matches;
+  const footerBgImg = footer.querySelector(".footer-bg-img");
+  const footerBrandBlock = footer.querySelector(".footer-brand-block");
+  const footerCols = footer.querySelectorAll(".footer-col");
+  const footerBottom = footer.querySelector(".footer-bottom");
+
+  if (typeof ScrollTrigger !== "undefined") {
+    if (footerBgImg) {
+      gsap.fromTo(
+        footerBgImg,
+        { y: isMobileNow ? 12 : 24, scale: 1.03 },
+        {
+          y: 0,
+          scale: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: footer,
+            start: "top bottom",
+            end: "bottom bottom",
+            scrub: isMobileNow ? 0.75 : 1.35
+          }
+        }
+      );
+    }
+
+    if (footerBrandBlock) {
+      gsap.fromTo(
+        footerBrandBlock,
+        { y: 18, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: footer,
+            start: "top 86%",
+            once: true
+          }
+        }
+      );
+    }
+
+    if (footerCols.length) {
+      gsap.fromTo(
+        footerCols,
+        { y: isMobileNow ? 16 : 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.62,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".footer-grid",
+            start: "top 88%",
+            once: true
+          }
+        }
+      );
+    }
+
+    if (footerBottom) {
+      gsap.fromTo(
+        footerBottom,
+        { y: 12, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.5,
+          delay: 0.15,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: footer,
+            start: "top 90%",
+            once: true
+          }
+        }
+      );
+    }
+  }
+})();

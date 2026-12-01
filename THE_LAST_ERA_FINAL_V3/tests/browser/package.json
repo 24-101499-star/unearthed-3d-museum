@@ -1,0 +1,20 @@
+{
+  "name": "the-last-era-browser-tests",
+  "private": true,
+  "type": "module",
+  "description": "Automated Chromium tests for THE LAST ERA (desktop missions, desktop systems, emulated VR). Not needed to play.",
+  "scripts": {
+    "test:desktop": "node play-test.mjs",
+    "test:systems": "node systems-test.mjs",
+    "test:vr": "node vr-full.mjs",
+    "test": "node play-test.mjs && node systems-test.mjs && node vr-full.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.19.0",
+    "iwer": "^2.8.0",
+    "esbuild": "^0.28.2"
+  },
+  "optionalDependencies": {
+    "@sparticuz/chromium": "^158.0.0"
+  }
+}

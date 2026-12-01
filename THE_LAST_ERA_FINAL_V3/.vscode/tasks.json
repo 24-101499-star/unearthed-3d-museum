@@ -1,0 +1,61 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install dependencies",
+      "type": "shell",
+      "command": "npm install --no-audit --no-fund",
+      "problemMatcher": []
+    },
+    {
+      "label": "Start game server",
+      "type": "shell",
+      "command": "npm run dev",
+      "dependsOn": "Install dependencies",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": { "activeBegin": "VITE v", "activeEnd": "Local:" }
+      }
+    },
+    {
+      "label": "Play THE LAST ERA (opens the browser)",
+      "type": "shell",
+      "command": "npm run dev:desktop",
+      "dependsOn": "Install dependencies",
+      "isBackground": true,
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": { "activeBegin": "VITE v", "activeEnd": "Local:" }
+      }
+    },
+    {
+      "label": "Build for hosting (creates dist/)",
+      "type": "shell",
+      "command": "npm run build",
+      "dependsOn": "Install dependencies",
+      "problemMatcher": []
+    },
+    {
+      "label": "Preview the hosting build (dist/)",
+      "type": "shell",
+      "command": "npm run build && npm run preview -- --open",
+      "dependsOn": "Install dependencies",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": { "activeBegin": "vite v", "activeEnd": "Local:" }
+      }
+    },
+    {
+      "label": "Verify project",
+      "type": "shell",
+      "command": "npm run verify",
+      "problemMatcher": []
+    }
+  ]
+}

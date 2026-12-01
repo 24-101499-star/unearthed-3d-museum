@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="THE LAST ERA: a prehistoric survival and research game for desktop and WebXR VR." />
+  <title>THE LAST ERA</title>
+  <link rel="stylesheet" href="./src/style.css" />
+  <!-- Start-up watchdog: if the game script has not started after a few seconds,
+       say why on the loading screen instead of sitting at 0%. -->
+  <script>
+  (function () {
+    var errors = [];
+    window.addEventListener('error', function (e) {
+      var t = e.target;
+      if (t && t !== window && (t.src || t.href)) errors.push('Could not load ' + (t.src || t.href));
+      else if (e.message) errors.push(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
+    }, true);
+    window.addEventListener('unhandledrejection', function (e) { errors.push(String((e.reason && e.reason.message) || e.reason)); });
+    function report() {
+      if (window.__LAST_ERA_STARTED__) return;
+      var stage = document.getElementById('loading-stage');
+      var label = document.getElementById('progress-label');
+      if (!stage || !label) return setTimeout(report, 500);
+      var how = location.protocol === 'file:'
+        ? 'This page was opened directly from disk (file://). Browsers block the game code there.'
+        : 'The game code did not start. This usually means the page is served by a plain file server (such as VS Code Live Server) before dependencies were installed.';
+      label.textContent = 'The game could not start.';
+      stage.innerHTML = how + '<br><br><b>Fix:</b> double-click <b>run-desktop.bat</b> in the project folder (or run <code>npm install</code> then <code>npm run dev</code>) and use the address it opens: <b>http://localhost:5173</b>.' +
+        (errors.length ? '<br><br>Details: ' + errors.slice(0, 3).map(function (x) { return String(x).replace(/</g, '&lt;'); }).join('<br>') : '');
+      stage.style.whiteSpace = 'normal';
+      stage.style.color = '#e8c15a';
+    }
+    window.addEventListener('load', function () { setTimeout(report, 6000); });
+  })();
+  </script>
+</head>
+<body>
+  <div id="scene-container"></div>
+
+  <!-- Loading: progress is reported by THREE.LoadingManager. Failures never hide here. -->
+  <section id="loading-screen" class="screen">
+    <div class="panel narrow">
+      <p class="kicker">Expedition archive · North Ridge</p>
+      <h1>THE LAST ERA</h1>
+      <p class="tagline">The research team is missing. Something is still out there.</p>
+      <div class="progress-track"><div id="progress-bar"></div></div>
+      <p id="progress-label" class="mono">Loading assets… 0%</p>
+      <p id="loading-stage" class="mono muted"></p>
+      <p class="small-print">Optional files that fail fall back to placeholders. Only a blocking error stops the start, and it is shown here with a retry.</p>
+    </div>
+  </section>
+
+  <!-- Title -->
+  <section id="title-screen" class="screen hidden">
+    <div class="panel narrow">
+      <p class="kicker">North Ridge camp · status unknown</p>
+      <h1>THE LAST ERA</h1>
+      <p class="tagline">Find the team. Learn what walks here. Get everyone home.</p>
+      <div class="menu">
+        <button id="btn-play" class="btn primary" data-action="play">Play on desktop</button>
+        <div id="vr-button-slot"></div>
+        <button id="btn-continue" class="btn" data-action="continue">Continue</button>
+        <button id="btn-howto" class="btn" data-action="howto">How to play</button>
+        <button id="btn-research" class="btn" data-action="research">Research database</button>
+        <button id="btn-controls" class="btn" data-action="controls">Controls</button>
+        <button id="btn-settings" class="btn" data-action="settings">Settings</button>
+      </div>
+      <p id="title-note" class="small-print"></p>
+    </div>
+  </section>
+
+  <!-- Blocking start-up failure with the reason -->
+  <section id="fatal-screen" class="screen hidden">
+    <div class="panel narrow">
+      <p class="kicker">Start-up error</p>
+      <h1 id="fatal-title">The expedition could not start</h1>
+      <pre id="fatal-details" class="details"></pre>
+      <button id="btn-reload" class="btn primary" data-action="reload">Retry</button>
+    </div>
+  </section>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <div id="objective-panel" class="panel">
+      <span id="objective-kicker" class="kicker"></span>
+      <span id="objective-text" class="objective"></span>
+    </div>
+
+    <div id="vitals" class="panel">
+      <div class="meter-row"><span class="mono">Health</span><span id="health-text" class="mono"></span></div>
+      <div class="meter"><i id="health-fill"></i></div>
+      <div class="meter-row"><span class="mono">Stamina</span></div>
+      <div class="meter stamina"><i id="stamina-fill"></i></div>
+    </div>
+
+    <div id="tools" class="panel">
+      <div id="tool-name" class="tool-name">Unarmed</div>
+      <div id="tool-detail" class="mono muted"></div>
+      <div class="counts mono"><span>Medkits <b id="medkit-count">0</b></span><span>Flares <b id="flare-count">0</b></span></div>
+      <div class="counts mono"><span>Light <b id="light-count">—</b></span></div>
+    </div>
+
+    <div id="mission-timer" class="panel hidden"></div>
+    <div id="objective-pointer" class="hidden" aria-hidden="true"><span id="pointer-arrow">▲</span><span id="pointer-dist"></span></div>
+
+    <div id="id-link" class="hidden"></div>
+    <div id="id-dot" class="hidden"></div>
+    <div id="id-panel" class="hidden" aria-live="polite"><div class="id-head"></div><div class="id-title"></div><dl class="id-rows"></dl></div>
+    <div id="crosshair"><span></span></div>
+    <div id="scan-ring" class="hidden-when-idle">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" class="track"></circle>
+        <circle id="scan-arc" cx="32" cy="32" r="28" class="arc"></circle>
+      </svg>
+    </div>
+    <div id="scan-label" class="mono"></div>
+
+    <div id="caption" class="hidden"></div>
+    <div id="interact-prompt" class="hidden"></div>
+    <div id="note-display" class="hidden"></div>
+    <div id="toasts" aria-live="polite"></div>
+    <div id="damage-flash"></div>
+    <div id="hint-bar" class="mono">WASD move · Shift sprint · Ctrl sneak · E use · Q scanner · 2 revolver · R reload · F flare · L flashlight · H medkit · I inventory · M map · Tab objectives · Esc pause</div>
+  </div>
+
+  <!-- Non-blocking field device panels (inventory, objectives, map) -->
+  <aside id="field-panel" class="panel field hidden" role="region" aria-label="Field device">
+    <header>
+      <h2 id="field-title"></h2>
+      <button id="field-close" class="btn small" aria-label="Close field device">Close</button>
+    </header>
+    <div id="field-body"></div>
+  </aside>
+
+  <!-- Blocking menus: pause, research, controls, settings, game over, ending -->
+  <div id="overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+    <div class="panel overlay-panel">
+      <header>
+        <h2 id="overlay-title"></h2>
+        <button id="overlay-close" class="btn small" aria-label="Close">Close</button>
+      </header>
+      <div id="overlay-body"></div>
+      <footer id="overlay-actions"></footer>
+    </div>
+  </div>
+
+  <div id="audio-gate" class="hidden">
+    <button id="audio-gate-btn" class="btn primary">Tap to enable sound</button>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "the-last-era",
+  "version": "0.1.0",
+  "private": true,
+  "description": "THE LAST ERA \u2014 a VR-first prehistoric survival experience (first playable slice).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:desktop": "vite --open",
+    "build": "vite build",
+    "preview": "vite preview",
+    "verify": "node scripts/verify.mjs",
+    "test:browser": "node scripts/browser-smoke.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Play THE LAST ERA in Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "preLaunchTask": "Start game server",
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "name": "Play THE LAST ERA in Edge",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "preLaunchTask": "Start game server",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}

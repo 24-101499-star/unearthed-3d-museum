@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <title>UNEARTHED | Natural History Museum 3D & AR</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+<header class="navbar">
+  <a href="index.html" class="brand">
+    <img src="img/Object.png" alt="UNEARTHED Logo">
+  </a>
+
+  <nav class="nav-links">
+    <a href="index.html" class="nav-item" data-title="UNEARTHED">HOME</a>
+    <a href="index copy.html" class="nav-item active" data-title="FOSSILS" aria-current="page">FOSSILS</a>
+    <a href="#visit" class="nav-item" data-title="DISCOVER">PLAN YOUR VISIT</a>
+    <a href="#about" class="nav-item" data-title="HISTORY">ABOUT</a>
+    <a href="#contact" class="nav-item" data-title="CONNECT">CONTACT US</a>
+  </nav>
+
+  <div class="nav-actions">
+    <a href="#vr" class="vr-btn desktop-vr-btn">EXPLORE IN VR</a>
+    <button type="button" class="burger-btn" aria-label="Toggle Menu" aria-expanded="false">
+      <span class="burger-line line-1"></span>
+      <span class="burger-line line-2"></span>
+      <span class="burger-line line-3"></span>
+    </button>
+  </div>
+</header>
+
+<aside class="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-inner">
+    <div class="mobile-menu-tag">[ MESOZOIC ARCHIVE // NAVIGATION ]</div>
+    <nav class="mobile-nav-list">
+      <a href="index.html" class="mobile-nav-item" data-title="UNEARTHED">
+        <span class="menu-idx">01</span>
+        <span class="menu-label">HOME</span>
+      </a>
+      <a href="index copy.html" class="mobile-nav-item active" data-title="FOSSILS" aria-current="page">
+        <span class="menu-idx">02</span>
+        <span class="menu-label">FOSSILS</span>
+      </a>
+      <a href="#visit" class="mobile-nav-item" data-title="DISCOVER">
+        <span class="menu-idx">03</span>
+        <span class="menu-label">PLAN YOUR VISIT</span>
+      </a>
+      <a href="#about" class="mobile-nav-item" data-title="HISTORY">
+        <span class="menu-idx">04</span>
+        <span class="menu-label">ABOUT</span>
+      </a>
+      <a href="#contact" class="mobile-nav-item" data-title="CONNECT">
+        <span class="menu-idx">05</span>
+        <span class="menu-label">CONTACT US</span>
+      </a>
+    </nav>
+    <a href="#vr" class="mobile-vr-cta" role="button">EXPLORE IN VR ↗</a>
+  </div>
+</aside>
+
+<main>
+    <section class="s-1" data-section="fossils">
+  <div class="badge-360" role="button" tabindex="0" aria-label="Explore in 3D 360 degrees">
+    <svg class="badge-ring-svg" viewBox="0 0 192 192" width="192" height="192" aria-hidden="true">
+      <defs>
+        <path class="badge-circle-path-2" d="M 96, 96 m -74, 0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0" />
+      </defs>
+      <circle cx="96" cy="96" r="95.5" fill="var(--color-navy, #020617)" stroke="var(--color-amber, #F3AC21)" stroke-width="1.5" />
+      <circle cx="96" cy="96" r="54" fill="none" stroke="var(--color-amber, #F3AC21)" stroke-width="1.2" opacity="0.85" />
+      <text fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.6">
+        <textPath href=".badge-circle-path-2" startOffset="0%">
+          UNEARTHED • EXPLORE IN 3D • UNEARTHED • EXPLORE IN 3D •
+        </textPath>
+      </text>
+    </svg>
+    <div class="badge-center">
+      <span class="badge-deg">360°</span>
+      <span class="badge-sub">DISCOVER</span>
+    </div>
+  </div>
+
+  <div class="hero-caption">
+    <p class="caption-text">
+      DISCOVER ANCIENT<br>
+      GIANTS. INTERACT WITH 3D<br>
+      MODELS AND EXTENDED REALITY.
+    </p>
+    <a href="#next-section" class="scroll-cue">
+      [ SCROLL TO EXPLORE <span class="arrow">↓</span> ]
+    </a>
+  </div>
+
+  <img src="img/upscalemedia-transformed.webp" class="hero-bg" alt="Prehistoric Landscape">
+
+  <h1 class="hero-title" id="hh"
+  >FOSSILS</h1>
+
+  <div class="dino-wrapper "
+  id="mm"
+  >
+    <model-viewer
+      class="hero-model"
+      src="mammoth (1).glb"
+      alt="Animated Mammoth 3D"
+      autoplay
+      camera-controls
+      touch-action="pan-y"
+      interaction-prompt="none"
+      disable-zoom
+      disable-pan
+      camera-orbit="-18deg 82deg 80%"
+      min-camera-orbit="-180deg 82deg 80%"
+      max-camera-orbit="180deg 82deg 80%"
+      camera-target="0m 1.6m 0m"
+      field-of-view="24deg"
+      shadow-intensity="1"
+      tone-mapping="aces"
+      exposure="1"
+      ar
+      scale="4.2 4.2 4.2"
+      ar-modes="webxr scene-viewer quick-look">
+      <div slot="progress-bar" style="display: none;"></div>
+      <button slot="ar-button" style="display: none;"></button>
+    </model-viewer>
+  </div>
+</section>
+<section class="s-3 s3-tall-section" id="fossils-extinct-section">
+
+  <img src="img/Foreground-left-vegetation_l_2fdfa0118a4e8712630a_506x512 1.svg" alt="" class="s3-foliage s3-foliage-tl" aria-hidden="true">
+  <img src="img/Foreground-right-vegetation_l_2fdfa0118a4e8712630a_506x512 3.svg" alt="" class="s3-foliage s3-foliage-tr" aria-hidden="true">
+
+  <div class="s3-header">
+    <span class="s3-badge">THE LOST WORLD</span>
+    <h2 class="s3-title">EXTINCT ANIMALS</h2>
+    <p class="s3-subtitle">
+      MEET THE EXTRAORDINARY CREATURES THAT<br>
+      ONCE RULED OUR PLANET. DISCOVER THEIR<br>
+      FASCINATING STORIES, UNIQUE FEATURES,<br>
+      AND THE SECRETS BEHIND THEIR<br>
+      EXTINCTION.
+    </p>
+    <a href="#vr-mode" class="s3-vr-btn">EXPLORE IN VR</a>
+  </div>
+
+  <div class="extinct-stamps-grid stamps-stacked-layout" id="fossils-stamps-grid" data-page="fossils-page"></div>
+  
+</section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+  <div class="footer-artwork" aria-hidden="true">
+    <img src="img/footer-valley-bg.svg" alt="" class="footer-bg-img">
+  </div>
+
+  <div class="footer-inner">
+    <div class="footer-brand-block">
+      <div class="footer-brand">
+        <span class="footer-brand-mark" aria-hidden="true"></span>
+        <span class="footer-brand-text">
+          <span>NATURAL</span>
+          <span>HISTORY</span>
+          <span>MUSEUM</span>
+        </span>
+      </div>
+      <p class="footer-brand-sub">
+        GET EXCLUSIVE UPDATES ON EXTINCT SPECIES, XR EXPERIENCES, AND MUSEUM EVENTS.
+      </p>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3 class="footer-heading">EXHIBITIONS</h3>
+        <ul class="footer-links">
+          <li><a href="#s-2">VISITS</a></li>
+          <li><a href="#s-2">EXHIBITIONS</a></li>
+          <li><a href="#s-3">EXTINCT ANIMALS</a></li>
+          <li><a href="#xr-experience">XR EXPERIENCE</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">ABOUT US</h3>
+        <ul class="footer-links">
+          <li><a href="#s-4">OUR STORY</a></li>
+          <li><a href="#s-2">200M YEARS HISTORY</a></li>
+          <li><a href="#s-4">RESEARCH & FOSSILS</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">HELP & SUPPORT</h3>
+        <ul class="footer-links">
+          <li><a href="#faq">FAQS</a></li>
+          <li><a href="#xr-experience">TICKET BOOKING</a></li>
+          <li><a href="#s-2">PLAN YOUR VISIT</a></li>
+          <li><a href="#footer">CONTACT US</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-newsletter-col">
+        <h3 class="footer-heading">NEWSLETTER</h3>
+        <p class="footer-newsletter-copy">
+          JOIN OUR MAILING LIST FOR EXCLUSIVE UPDATES AND EARLY ACCESS TO NEW COLLECTIONS.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      
+      <span class="footer-legal">
+        © 2026 NATURAL HISTORY MUSEUM. ALL RIGHTS RESERVED. |
+        <a href="#privacy">PRIVACY POLICY</a> |
+        <a href="#terms">TERMS OF USE</a>
+      </span>
+    </div>
+  </div>
+</footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

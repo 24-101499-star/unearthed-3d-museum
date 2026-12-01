@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <title>UNEARTHED | Natural History Museum 3D & AR</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+<header class="navbar">
+  <a href="index.html" class="brand">
+    <img src="img/Object.png" alt="UNEARTHED Logo">
+  </a>
+
+  <nav class="nav-links">
+    <a href="index.html" class="nav-item" data-title="UNEARTHED">HOME</a>
+    <a href="index copy.html" class="nav-item active" data-title="FOSSILS" aria-current="page">FOSSILS</a>
+    <a href="#visit" class="nav-item" data-title="DISCOVER">PLAN YOUR VISIT</a>
+    <a href="#about" class="nav-item" data-title="HISTORY">ABOUT</a>
+    <a href="#contact" class="nav-item" data-title="CONNECT">CONTACT US</a>
+  </nav>
+
+  <div class="nav-actions">
+    <a href="#vr" class="vr-btn desktop-vr-btn">EXPLORE IN VR</a>
+    <button type="button" class="burger-btn" aria-label="Toggle Menu" aria-expanded="false">
+      <span class="burger-line line-1"></span>
+      <span class="burger-line line-2"></span>
+      <span class="burger-line line-3"></span>
+    </button>
+  </div>
+</header>
+
+<aside class="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-inner">
+    <div class="mobile-menu-tag">[ MESOZOIC ARCHIVE // NAVIGATION ]</div>
+    <nav class="mobile-nav-list">
+      <a href="index.html" class="mobile-nav-item" data-title="UNEARTHED">
+        <span class="menu-idx">01</span>
+        <span class="menu-label">HOME</span>
+      </a>
+      <a href="index copy.html" class="mobile-nav-item active" data-title="FOSSILS" aria-current="page">
+        <span class="menu-idx">02</span>
+        <span class="menu-label">FOSSILS</span>
+      </a>
+      <a href="#visit" class="mobile-nav-item" data-title="DISCOVER">
+        <span class="menu-idx">03</span>
+        <span class="menu-label">PLAN YOUR VISIT</span>
+      </a>
+      <a href="#about" class="mobile-nav-item" data-title="HISTORY">
+        <span class="menu-idx">04</span>
+        <span class="menu-label">ABOUT</span>
+      </a>
+      <a href="#contact" class="mobile-nav-item" data-title="CONNECT">
+        <span class="menu-idx">05</span>
+        <span class="menu-label">CONTACT US</span>
+      </a>
+    </nav>
+    <a href="#vr" class="mobile-vr-cta" role="button">EXPLORE IN VR ↗</a>
+  </div>
+</aside>
+
+<main>
+  <section class="s-1 specimen-hero">
+    <div  id="hhhhh"
+     class="badge-360" id="badge360" role="button" tabindex="0" aria-label="Explore in 3D 360 degrees">
+      <svg class="badge-ring-svg" viewBox="0 0 192 192" width="192" height="192" aria-hidden="true">
+        <defs>
+          <path id="badgeCirclePath" d="M 96, 96 m -74, 0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0" />
+        </defs>
+        <circle cx="96" cy="96" r="95.5" fill="var(--color-navy, #020617)" stroke="var(--color-amber, #F3AC21)" stroke-width="1.5" />
+        <circle cx="96" cy="96" r="54" fill="none" stroke="var(--color-amber, #F3AC21)" stroke-width="1.2" opacity="0.85" />
+        <text fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.6">
+          <textPath href="#badgeCirclePath" startOffset="0%">
+            UNEARTHED • EXPLORE IN 3D • UNEARTHED • EXPLORE IN 3D •
+          </textPath>
+        </text>
+      </svg>
+      <div 
+      class="badge-center">
+        <span class="badge-deg">360°</span>
+        <span class="badge-sub">DISCOVER</span>
+      </div>
+    </div>
+
+    <img src="img/upscalemedia-transformed.webp" class="hero-bg" alt="Prehistoric Landscape">
+
+    <h1 class="hero-title specimen-title"id="gg"
+     id="hero-title">MAMMOTH</h1>
+
+    <button type="button" class="reset-focus-btn" id="resetFocusBtn" hidden>
+      ↺ RESET VIEW
+    </button>
+
+    <div class="dino-wrapper" id="gg-1">
+      <model-viewer
+        id="hero-trex"
+        src="mammoth (1).glb"
+        alt="Animated Tyrannosaurus Rex 3D"
+        autoplay
+        camera-controls
+        touch-action="pan-y"
+        interaction-prompt="none"
+        disable-pan
+        camera-orbit="-18deg 82deg 80%"
+        min-camera-orbit="-180deg 45deg 35%"
+        max-camera-orbit="180deg 105deg 110%"
+        camera-target="0m 1.6m 0m"
+        field-of-view="24deg"
+        shadow-intensity="1"
+        tone-mapping="aces"
+        exposure="1"
+        ar
+        scale="7.2 7.2 7.2"
+        ar-modes="webxr scene-viewer quick-look">
+
+        <button
+          type="button"
+          class="dino-hotspot"
+          slot="hotspot-jaws"
+          data-position="-0.25m 2.45m 1.15m"
+          data-normal="-0.3m 0.2m 0.9m"
+          data-orbit="-28deg 76deg 44%"
+          data-target="-0.15m 2.35m 0.95m"
+          aria-label="Skull and Diet Specs">
+          <span class="hotspot-dot"></span>
+          <div class="hotspot-card">
+            <span class="hotspot-tag">01 // SKULL & DIET</span>
+            <h4>CRUSHING JAWS</h4>
+            <p><strong>Bite Force:</strong> ~57,000 Newtons bite power.</p>
+            <p><strong>Food Intake:</strong> Eats up to <strong>140–200 kg</strong> of meat per meal.</p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="dino-hotspot"
+          slot="hotspot-arms"
+          data-position="0.28m 1.75m 0.45m"
+          data-normal="0.8m 0.1m 0.5m"
+          data-orbit="35deg 82deg 46%"
+          data-target="0.15m 1.72m 0.35m"
+          aria-label="Forelimbs Specs">
+          <span class="hotspot-dot"></span>
+          <div class="hotspot-card">
+            <span class="hotspot-tag">02 // FORELIMBS</span>
+            <h4>SHORT ARMS</h4>
+            <p><strong>Length:</strong> ~1 meter long with two claws.</p>
+            <p><strong>Strength:</strong> Built with dense muscle to hold prey steady.</p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="dino-hotspot"
+          slot="hotspot-legs"
+          data-position="-0.32m 0.78m -0.08m"
+          data-normal="-0.8m 0.1m 0.2m"
+          data-orbit="-48deg 85deg 48%"
+          data-target="-0.15m 0.78m -0.05m"
+          aria-label="Hind Legs Specs">
+          <span class="hotspot-dot"></span>
+          <div class="hotspot-card">
+            <span class="hotspot-tag">03 // HIND LEGS</span>
+            <h4>HEAVY LEGS</h4>
+            <p><strong>Speed:</strong> ~20–27 km/h bursts across terrain.</p>
+            <p><strong>Load:</strong> Supports an <strong>8-ton</strong> body with strong ankles.</p>
+          </div>
+        </button>
+
+        <div slot="progress-bar" style="display: none;"></div>
+        <button slot="ar-button" style="display: none;"></button>
+      </model-viewer>
+    </div>
+
+    <article class="specimen-stamp-card" id="specimen-info-card">
+      <div class="specimen-stamp-inner">
+        <h2 class="specimen-stamp-heading">WOOLLY MAMMOTH</h2>
+
+        <ul class="specimen-specs-list">
+          <li>
+            <span class="spec-key">LIVED :</span>
+            <span class="spec-val">PLEISTOCENE EPOCH</span>
+          </li>
+          <li>
+            <span class="spec-key">SIZE :</span>
+            <span class="spec-val"> UP TO 13 FEET (4M) TALL</span>
+          </li>
+          <li>
+            <span class="spec-key">DIET :</span>
+            <span class="spec-val">HERBIVORE</span>
+          </li>
+          <li>
+            <span class="spec-key">HABITAT :</span>
+            <span class="spec-val">STEPPE-TUNDRA,  
+        NORTHERN HENISPHERE</span>
+          </li>
+        </ul>
+
+
+        <button
+          type="button"
+          class="specimen-ar-btn"
+          id="openArQrBtn"
+          data-ar-url="https://modelviewer.dev/editor/view/?id=24176012705598940000">
+          EXPLORE IN AR
+        </button>
+      </div>
+    </article>
+  </section>
+</main>
+
+
+<div class="qr-modal-backdrop" id="arQrModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="qr-modal-box">
+    <button type="button" class="qr-modal-close" id="closeArQrBtn" aria-label="Close QR Popup">✕</button>
+    <div class="qr-frame">
+      <img id="arQrImg" src="img/Screenshot 2026-12-01 160605.png" alt="QR Code for AR Experience">
+    </div>
+    <p class="qr-scan-label">SCAN ME</p>
+    <span class="qr-scan-hint">Scan with your phone camera to open AR</span>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

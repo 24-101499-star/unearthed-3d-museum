@@ -2632,7 +2632,9 @@ letter-spacing: 1.28px;
   display: inline-block;
   flex-shrink: 0;
 }
-
+#gg{
+   margin-top: 60px;
+}
 .footer-brand-text {
   display: flex;
   flex-direction: column;
@@ -2741,6 +2743,21 @@ letter-spacing: 1.28px;
     min-height: 460px;
     padding: 52px 32px 24px;
   }
+  
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-family: "Rubik Mono One", sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: 0.3px;
+  color: #141414;
+  text-transform: uppercase;
+  width: 500px;
+}
 
   .footer-grid {
     grid-template-columns: repeat(4, minmax(110px, 1fr));
@@ -2749,13 +2766,13 @@ letter-spacing: 1.28px;
   }
 
   .footer-heading {
-    font-size: 1.35rem;
+    font-size: 20px;
   }
 
   .footer-links a,
   .footer-newsletter-copy,
   .footer-brand-sub {
-    font-size: 0.52rem;
+    font-size: 16px;
   }
 }
 
@@ -2764,6 +2781,7 @@ letter-spacing: 1.28px;
     min-height: auto;
     padding: 48px 20px 24px;
   }
+ 
 
   .footer-inner {
     min-height: auto;
@@ -2781,13 +2799,13 @@ letter-spacing: 1.28px;
   }
 
   .footer-heading {
-    font-size: 1.3rem;
+    font-size: 20px;
     margin-bottom: 10px;
   }
 
   .footer-links a,
   .footer-newsletter-copy {
-    font-size: 0.52rem;
+    font-size: 13px;
   }
 
   .footer-bottom {
@@ -2804,5 +2822,1025 @@ letter-spacing: 1.28px;
 
   .footer-grid {
     gap: 22px 14px;
+  }
+}
+#fossils-extinct-section.s-3 {
+  min-height: 680vh;
+  height: auto;
+  padding-top: 110px;
+  padding-bottom: 180px;
+  background-color: #0b140d;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 690px;
+  background-color: #f7f3ea;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  -webkit-mask:
+    linear-gradient(#000 0 0) 10px 10px / calc(100% - 20px) calc(100% - 20px) no-repeat,
+    radial-gradient(circle, transparent 5px, #000 5.5px) 0 0 / 16px 16px round;
+  mask:
+    linear-gradient(#000 0 0) 10px 10px / calc(100% - 20px) calc(100% - 20px) no-repeat,
+    radial-gradient(circle, transparent 5px, #000 5.5px) 0 0 / 16px 16px round;
+  mask-composite: exclude;
+  -webkit-mask-composite: source-over;
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-inner {
+  position: relative;
+  width: 98%;
+  height: 98%;
+  background-color: var(--stamp-bg, #50b648);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 36px;
+  gap: 24px;
+  box-sizing: border-box;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-left .stamp-inner,
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-left .stamp-inner {
+  flex-direction: row;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-right .stamp-inner,
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-right .stamp-inner {
+  flex-direction: row-reverse;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-meta {
+  position: relative;
+  z-index: 2;
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 10px;
+  flex: 0 0 auto;
+  max-width: 44%;
+  padding-bottom: 6px;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-right .stamp-meta,
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-right .stamp-meta {
+  align-items: flex-start;
+  text-align: left;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-title {
+  margin: 0;
+  font-family: "Anton SC", sans-serif;
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: 0.5px;
+  color: var(--stamp-title-color, #f8f4eb);
+  text-transform: uppercase;
+}
+
+
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-btn:hover {
+  background-color: #ffc63d;
+  transform: translateY(-2px);
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-img {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  flex: 0 0 54%;
+  width: 84%;
+
+  height:100%;
+  object-fit: contain;
+  object-position: right bottom;
+  display: block;
+}
+
+@media (max-width: 767px) {
+  #fossils-extinct-section.s-3 {
+    min-height: auto;
+    height: auto;
+    padding-top: 76px;
+    padding-bottom: 110px;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout {
+    gap: 16px;
+    padding: 0 14px;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card {
+    height: auto;
+    min-height: 220px;
+    padding: 9px;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-inner {
+    width: 98%;
+    height: auto;
+    min-height: 202px;
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-title {
+    font-size: clamp(1.35rem, 6.2vw, 2.05rem);
+  }
+
+ 
+}
+
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-left .stamp-inner,
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-left .stamp-inner {
+  flex-direction: row-reverse;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-left .stamp-meta,
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-left .stamp-meta {
+  align-items: flex-end;
+  text-align: right;
+}
+
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-right .stamp-inner,
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-right .stamp-inner {
+  flex-direction: row;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-right .stamp-meta,
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-right .stamp-meta {
+  align-items: flex-start;
+  text-align: left;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  backface-visibility: hidden;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-card .stamp-img {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  backface-visibility: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card:nth-child(odd):hover {
+    transform: translate3d(0, -6px, 0) scale(1.015) rotate(-0.8deg);
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card:nth-child(even):hover {
+    transform: translate3d(0, -6px, 0) scale(1.015) rotate(0.8deg);
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card:nth-child(odd):hover .stamp-img {
+    transform: translate3d(0, 0, 0) scale(1.03) rotate(0.5deg);
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card:nth-child(even):hover .stamp-img {
+    transform: translate3d(0, 0, 0) scale(1.03) rotate(-0.5deg);
+  }
+}
+#fossils-stamps-grid.stamps-stacked-layout .stamp-img {
+
+  --img-h: 92%;
+  --img-max-h: 600px;
+  --img-x: 10%;
+  --img-y: 0px;
+  --img-scale: 1;
+  --img-rot: 0deg;
+  --img-pos: center bottom;
+
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  flex: 0 0 var(--img-w);
+  width: var(--img-w);
+ 
+ bottom: -10%;
+  max-height: var(--img-max-h);
+  object-fit: contain;
+
+  transform: translate3d(var(--img-x), var(--img-y), 0) scale(var(--img-scale)) rotate(var(--img-rot));
+  transform-origin: center bottom;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  display: block;
+}
+
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-img[data-animal-id="tyrannosaur"] {
+  --img-w: 66%;
+  --img-h: 95%;
+
+  --img-scale: 1;
+  position: absolute;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-img[data-animal-id="mammoth"] {
+  --img-w: 52%;
+  --img-h: 90%;
+  --img-x: 0px;
+  --img-y: 0px;
+  --img-scale: 1;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-img[data-animal-id="stegosaurus"] {
+  --img-w: 55%;
+  --img-h: 88%;
+  --img-x: 0px;
+  --img-y: 0px;
+  --img-scale: 1;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-img[data-animal-id="triceratops"] {
+  --img-w: 54%;
+  --img-h: 90%;
+  --img-x: 0px;
+  --img-y: 0px;
+  --img-scale: 1;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-img[data-animal-id="dodo"] {
+  --img-w: 48%;
+  --img-h: 86%;
+  --img-x: 0px;
+  --img-y: 0px;
+  --img-scale: 1;
+}
+
+#fossils-stamps-grid.stamps-stacked-layout .stamp-img[data-animal-id="sabertooth"] {
+  --img-w: 52%;
+  --img-h: 88%;
+  --img-x: 0px;
+  --img-y: 0px;
+  --img-scale: 1;
+}
+
+
+/* 
+@media (min-width: 768px) and (max-width: 1024px) {
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card {
+    height: 500px;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-meta {
+    max-width: 38%;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-img {
+    --img-w: 64%;
+    --img-h: 98%;
+    --img-max-h: 460px;
+    --img-scale: 1.06;
+  }
+} */
+/* 
+@media (max-width: 767px) {
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card {
+    min-height: 270px;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-inner {
+    min-height: 250px;
+    padding: 14px 14px 12px;
+    gap: 8px;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-meta {
+    max-width: 38%;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-title {
+    font-size: clamp(1.2rem, 5.2vw, 1.75rem);
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-img {
+    --img-w: 100%;
+    --img-h:50%;
+    --img-max-h: 725px;
+    --img-scale: 1.08;
+    position: absolute;
+    top: 10%;
+  }
+} */
+
+@media (max-width: 767px) {
+  #fossils-extinct-section.s-3 {
+    min-height: auto;
+    height: auto;
+    padding-top: 76px;
+    padding-bottom: 110px;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout {
+    gap: 18px;
+    padding: 0 10px;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card {
+    width: 100%;
+    height: 360px;
+    min-height: 360px;
+    padding: 9px;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-left .stamp-inner,
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-left .stamp-inner {
+    flex-direction: row-reverse;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-right .stamp-inner,
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-right .stamp-inner {
+    flex-direction: row;
+  }
+
+ 
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-meta {
+    position: relative;
+    z-index: 3;
+    align-self: flex-start;
+    max-width: 56%;
+    gap: 10px;
+    padding-top: 4px;
+    padding-bottom: 0;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-title {
+    font-size: clamp(1.65rem, 7.2vw, 2.35rem);
+    line-height: 0.96;
+  }
+
+
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-img {
+    position: relative;
+    z-index: 1;
+    align-self: flex-end;
+    max-width: 120%;
+    max-height: 310px;
+    object-fit: contain;
+    left: auto;
+    right: auto;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-right .stamp-img,
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-right .stamp-img {
+    --img-pos: right bottom;
+    --img-y: 10px;
+    left: -32%;
+    right: auto;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-left .stamp-img,
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-left .stamp-img {
+    --img-pos: left bottom;
+    --img-y: 10px;
+    left: auto;
+    right: -32%;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  #fossils-extinct-section.s-3 {
+    min-height: auto;
+    height: auto;
+    padding-top: 90px;
+    padding-bottom: 140px;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout {
+    gap: 22px;
+    padding: 0 14px;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card {
+    width: 100%;
+    height: 520px;
+    min-height: 520px;
+    padding: 12px;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 22px 26px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-left .stamp-inner,
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-left .stamp-inner {
+    flex-direction: row-reverse;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-right .stamp-inner,
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-right .stamp-inner {
+    flex-direction: row;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-meta {
+    position: relative;
+    z-index: 3;
+    align-self: flex-start;
+    max-width: 50%;
+    gap: 12px;
+    padding-top: 6px;
+    padding-bottom: 0;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-title {
+    font-size: clamp(2.4rem, 5.6vw, 3.6rem);
+    line-height: 0.95;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-img {
+    position: relative;
+    z-index: 1;
+    align-self: flex-end;
+    max-width: 120%;
+    max-height: 465px;
+    object-fit: contain;
+    left: auto;
+    right: auto;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-right .stamp-img,
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-right .stamp-img {
+    --img-pos: right bottom;
+    --img-y: 10px;
+    left: -20%;
+    right: auto;
+  }
+
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-left .stamp-img,
+  #fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-left .stamp-img {
+    --img-pos: left bottom;
+    --img-y: 10px;
+    left: auto;
+    right: -20%;
+  }
+}
+
+.specimen-title {
+  font-size: 250px;
+}
+
+@media (max-width: 767px) {
+  .specimen-title {
+    font-size:60px;
+    
+  }
+}
+
+
+@media (min-width: 768px) and (max-width: 1024px){
+  .specimen-title {
+    font-size:120px;
+    
+  }
+
+}
+
+
+.specimen-stamp-card {
+  position: relative;
+  z-index: 12;
+  width: min(365px, 33vw);
+  margin: 22vh auto 0 28px;
+  background-color: #f7f3ea;
+  padding: 10px;
+  box-sizing: border-box;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+  -webkit-mask:
+    linear-gradient(#000 0 0) 8px 8px / calc(100% - 16px) calc(100% - 16px) no-repeat,
+    radial-gradient(circle, transparent 4px, #000 4.5px) 0 0 / 13px 13px round;
+  mask:
+    linear-gradient(#000 0 0) 8px 8px / calc(100% - 16px) calc(100% - 16px) no-repeat,
+    radial-gradient(circle, transparent 4px, #000 4.5px) 0 0 / 13px 13px round;
+  mask-composite: exclude;
+  -webkit-mask-composite: source-over;
+
+  top:26%
+  ;left: 4%;
+}
+
+.specimen-stamp-inner {
+  position: relative;
+  background-color: #2e8f2c;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+    radial-gradient(circle at 38% 12%, transparent 34px, rgba(255, 255, 255, 0.12) 35px, transparent 36px),
+    radial-gradient(circle at 38% 12%, transparent 68px, rgba(255, 255, 255, 0.1) 69px, transparent 70px),
+    radial-gradient(circle at 38% 12%, transparent 104px, rgba(255, 255, 255, 0.08) 105px, transparent 106px);
+  background-size: 76px 76px, 76px 76px, 100% 100%, 100% 100%, 100% 100%;
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.specimen-stamp-heading {
+  margin: 0 0 12px;
+  font-family: "Anton SC", sans-serif;
+  font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: 0.6px;
+  line-height: 1;
+  color: #07241b;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.specimen-specs-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.specimen-specs-list li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  line-height: 1.22;
+}
+
+.spec-key {
+  font-family: "Anton SC", sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  color: #07241b;
+  letter-spacing: 0.4px;
+}
+
+.spec-val {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(0.68rem, 0.95vw, 0.8rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.specimen-ar-btn {
+  background-color: #f4b324;
+  color: #141414;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 20px;
+  font-family: "Anton SC", sans-serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.dino-hotspot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  z-index: 20;
+}
+
+.hotspot-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #f4b324;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 0 0 0 rgba(244, 179, 36, 0.8);
+  animation: pulseHotspot 1.9s infinite;
+}
+
+.dino-hotspot.is-active .hotspot-dot {
+  background-color: #46c042;
+}
+
+@keyframes pulseHotspot {
+  0% { box-shadow: 0 0 0 0 rgba(244, 179, 36, 0.8); }
+  70% { box-shadow: 0 0 0 12px rgba(244, 179, 36, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 179, 36, 0); }
+}
+
+.hotspot-card {
+  position: absolute;
+  left: 34px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 235px;
+  background: rgba(7, 18, 14, 0.94);
+  border: 1.5px solid #f4b324;
+  border-radius: 6px;
+  padding: 12px 14px;
+  text-align: left;
+  color: #f8f4eb;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.dino-hotspot.is-active .hotspot-card {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.hotspot-tag {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #f4b324;
+  margin-bottom: 3px;
+}
+
+.hotspot-card h4 {
+  margin: 0 0 6px;
+  font-family: "Anton SC", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.hotspot-card p {
+  margin: 0 0 5px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.74rem;
+  line-height: 1.38;
+  color: #e2e8f0;
+}
+
+.hotspot-card p:last-child {
+  margin-bottom: 0;
+}
+
+.hotspot-card strong {
+  color: #f4b324;
+}
+
+.reset-focus-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 40;
+  background: #020617;
+  color: #f4b324;
+  border: 1.5px solid #f4b324;
+  padding: 9px 15px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+
+.qr-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.qr-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.qr-modal-box {
+  position: relative;
+  width: min(340px, 90vw);
+  background: #f7f3ea;
+  border: 3px solid #f4b324;
+  border-radius: 10px;
+  padding: 32px 24px 24px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.qr-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: #0b3328;
+  color: #ffffff;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.qr-frame {
+  width: 210px;
+  height: 210px;
+  margin: 0 auto 14px;
+  padding: 10px;
+  background: #ffffff;
+  border: 2px solid #0b3328;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+#gg{
+  position: absolute;
+  top: 5%;
+}
+
+.qr-scan-label {
+  margin: 0 0 4px;
+  font-family: "Anton SC", sans-serif;
+  font-size: 1.9rem;
+  letter-spacing: 1px;
+  color: #0b3328;
+  text-transform: uppercase;
+}
+
+.qr-scan-hint {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+@media (max-width: 1024px) {
+  .dino-hotspot,
+  .hotspot-card,
+  .reset-focus-btn {
+    display: none;
+  }
+  .specimen-stamp-card {
+    position: relative;
+    top: 65%;
+    left: auto;
+    width: min(500px, 90vw);
+    margin: 0 auto;
+    padding: 12px;
+    z-index: 2;
+  }
+
+  .specimen-stamp-inner {
+    padding: 22px 24px 20px;
+  }
+
+  .specimen-stamp-heading {
+    font-size: 35px;
+    margin-bottom: 4px;
+  }
+
+  .specimen-specs-list {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .spec-key {
+    font-size: 27px;
+  }
+
+  .spec-val {
+    font-size: 20px;
+  }
+
+  .specimen-ar-btn {
+    padding: 10px 24px;
+    font-size: 1.3rem;
+  }
+
+
+
+}
+
+
+@media (max-width: 767px) {
+  .specimen-hero .dino-wrapper {
+    width:0%;
+    height: 175px;
+   
+  }
+  #hhhhh{
+    display: none;
+  }
+
+  #jjj{
+    position: absolute;
+  }
+
+#mm{
+  width: 210%;
+  position: relative;
+  top: 20%;
+}
+  .specimen-stamp-card {
+    width: min(390px, 92vw);
+    padding: 10px;
+    height: 265px;
+    margin-top: 20px;
+  
+  }
+
+  .specimen-stamp-inner {
+    padding: 18px 16px 16px;
+     height: 99%;
+  }
+
+  .spec-val {
+    font-size: 16px;
+  }
+}
+
+
+@media (max-width: 767px) {
+
+
+  /* .specimen-stamp-inner {
+    padding: 13px 13px 12px;
+  } */
+
+  .specimen-stamp-heading {
+    margin-bottom: 8px;
+   
+    font-size:30px;
+  }
+
+  .specimen-specs-list {
+    margin-bottom: 10px;
+    gap: 4px;
+  }
+
+  .spec-key {
+    font-size:20px;
+  }
+
+  .spec-val {
+    font-size: 16px;
+  }
+
+ 
+}
+@media (max-width: 767px) {
+  .s-1 {
+    height: 100dvh;
+    min-height: 680px;
+    overflow: hidden;
+  }
+
+  .s-1 .hero-title {
+    top: 14%;
+    left: 0;
+    width: 100%;
+    font-size:90px;
+    z-index: 2;
+  }
+
+ .s-1 .dino-wrapper {
+    bottom: -5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 215vw;
+    height: 100dvh;
+    z-index: 3;
+  }
+  #gg{
+    font-size: 70px;
+    margin-top: 60px;
+  }
+
+  .s-1 .dino-wrapper model-viewer {
+    pointer-events: auto;
+    touch-action: pan-y;
+  }
+
+  .s-1 .hero-caption {
+    position: absolute;
+    top: auto;
+    bottom: 4%;
+    left: 4%;
+    right: 4%;
+    width: 92%;
+    max-width: 92%;
+    z-index: 5;
+  }
+
+  .s-1 .caption-text {
+    font-size: 13px;
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+
+  .s-1 .badge-360 {
+    display: flex;
+    width: 84px;
+    height: 84px;
+    right: 4%;
+    bottom: 24%;
+    top: auto;
+    z-index: 6;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .s-1 .hero-title {
+    top: 12%;
+    z-index: 2;
+  }
+  #hh{
+    font-size: 200px;
+  }
+#mm{
+    bottom: -23%;
+   width: 215vw;
+    height: 105dvh;
+}
+
+
+  .s-1 .dino-wrapper {
+    bottom: -5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 215vw;
+    height: 100dvh;
+    z-index: 3;
+  }
+
+
+
+  .s-1 .hero-caption {
+    top: auto;
+    bottom: 5%;
+    left: 5%;
+    transform: none;
+    width: auto;
+    max-width: 70%;
+    z-index: 5;
   }
 }

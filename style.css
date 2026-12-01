@@ -80,19 +80,17 @@ body::-webkit-scrollbar {
 
 .hero-caption {
   position: absolute;
-  
   left: 10%;
   z-index: 4;
   top: 55%;
   text-align: left;
   width: auto;
- 
 }
 
 .caption-text {
-  font-family: 'Rubik Mono One', monospace;
-   font-size: 16px;
-  line-height: normal;
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
   letter-spacing: 0.4px;
   color: #ffffff;
   margin-bottom: 8px;
@@ -120,7 +118,6 @@ body::-webkit-scrollbar {
   align-items: center;
   gap: 6px;
   font-family: 'Space Grotesk', sans-serif;
- 
   font-weight: 700;
   letter-spacing: 1.8px;
   color: #f5b82e;
@@ -260,7 +257,7 @@ body::-webkit-scrollbar {
   background-color: #ffd05b;
   transform: translateY(-2px);
 }
- 
+
 @media (max-width: 767px) {
   .s-1 {
     height: 100dvh;
@@ -296,26 +293,24 @@ body::-webkit-scrollbar {
     left: 7px;
     width: 100%;
     z-index: 4;
-    font-size:90px;
+    font-size: 90px;
     line-height: 0.88;
     letter-spacing: 1px;
   }
 
   .hero-caption {
     position: absolute;
-   top:77% ;
+    top: 77%;
     left: 3%;
     right: 3%;
     bottom: auto;
     z-index: 4;
     width: 94%;
     max-width: 94%;
-   
   }
 
   .caption-text {
-    font-size:14px;
-   
+    font-size: 16px;
     letter-spacing: 0.5px;
     width: 100%;
   }
@@ -344,9 +339,8 @@ body::-webkit-scrollbar {
   }
 }
 
-
 @media (min-width: 768px) and (max-width: 1024px) {
-.s-1 {
+  .s-1 {
     height: 100dvh;
     min-height: 760px;
   }
@@ -361,7 +355,7 @@ body::-webkit-scrollbar {
     width: 93%;
     padding: 12px 20px;
     border-radius: 20px;
-  } 
+  }
 
   .nav-links {
     gap: 18px;
@@ -388,26 +382,25 @@ body::-webkit-scrollbar {
     line-height: 0.88;
   }
 
- .hero-caption {
+  .hero-caption {
     position: absolute;
     top: 78%;
-   left: 7%;
+    left: 7%;
     transform: translateX(-50%);
     bottom: auto;
     z-index: 4;
     width: 100%;
-    max-width:100%;
- 
-  } 
+    max-width: 100%;
+  }
 
-   .caption-text {
-    font-size: 18px;
+  .caption-text {
+    font-size: 20px;
     letter-spacing: 0.5px;
     margin-bottom: 10px;
-  } 
+  }
 
   .scroll-cue {
-      font-size: 18px;
+    font-size: 18px;
   }
 
   .dino-wrapper {
@@ -419,30 +412,28 @@ body::-webkit-scrollbar {
     width: 148vw;
     height: 125dvh;
   }
-  
-.burger-btn {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 7px;
-  width: 84px;
-  height: 84px;
-  border-radius: 16px;
-  border: 1.5px solid rgba(245, 184, 46, 0.5);
-  background: rgba(7, 51, 122, 0.65);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  cursor: pointer;
-  position: relative;
-  z-index: 1002;
-  pointer-events: auto;
-  touch-action: manipulation;
-  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+
+  .burger-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    width: 84px;
+    height: 84px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(245, 184, 46, 0.5);
+    background: rgba(7, 51, 122, 0.65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    position: relative;
+    z-index: 1002;
+    pointer-events: auto;
+    touch-action: manipulation;
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+  }
 }
-
-}  
-
 
 @media (max-width: 430px) and (min-aspect-ratio: 1/2) {
   .s-1 {
@@ -465,19 +456,19 @@ body::-webkit-scrollbar {
     right: 3%;
     width: 100%;
     max-width: 94%;
-     font-size: 20px;
-   
+    font-size: 20px;
   }
 
   .caption-text {
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.4;
-   
   }
- .scroll-cue {
+
+  .scroll-cue {
     font-size: 20px;
   }
-.dino-wrapper {
+
+  .dino-wrapper {
     position: absolute;
     bottom: -4%;
     left: 50%;
@@ -486,7 +477,8 @@ body::-webkit-scrollbar {
     width: 135vw;
     height: 68dvh;
   }
-} 
+}
+
 .nav-actions {
   display: flex;
   align-items: center;
@@ -728,6 +720,7 @@ body::-webkit-scrollbar {
     display: none;
   }
 }
+
 @media (min-width: 768px) and (max-width: 1024px) {
   .badge-360 {
     display: flex;
@@ -747,7 +740,6 @@ body::-webkit-scrollbar {
     letter-spacing: 1.4px;
   }
 }
-
 
 @media (max-width: 767px) {
   .badge-360 {
@@ -770,30 +762,29 @@ body::-webkit-scrollbar {
   }
 }
 
-.s-2{
+.s-2 {
   background-color: #F8F4EB;
   width: 100%;
   height: 120vh;
   position: relative;
-  padding:120px 60px;
-
+  padding: 120px 60px;
 }
 
-.s-2 h2{
+.s-2 h2 {
   color: #2A4290;
-font-family: "Anton SC";
-font-size: 100px;
-font-style: normal;
-font-weight: 400;
-line-height: 100%; 
+  font-family: "Anton SC", sans-serif;
+  font-size: 100px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 100%;
 }
 
-.d-2{
-
+.d-2 {
   width: 70%;
   background-color: #07337a;
   height: 100%;
 }
+
 .evo-detail-block {
   display: grid;
   grid-template-columns: 0.95fr 1.15fr 0.75fr;
@@ -844,16 +835,14 @@ line-height: 100%;
 }
 
 .evo-detail-copy {
-
- color: #141414;
-font-family: "Rubik Mono One";
-font-size: 16px;
-font-style: normal;
-font-weight: 400;
-line-height: 120%; 
-letter-spacing: 1.28px;
+  color: #141414;
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.5px;
 }
-
 
 .s2-mammoth-abs {
   position: absolute;
@@ -874,12 +863,11 @@ letter-spacing: 1.28px;
   --poster-color: transparent;
   outline: none;
 }
+
 @media (min-width: 768px) and (max-width: 1024px) {
   .s-2 {
-   
     height: 169vh;
     padding: 88px 36px 430px;
-   
   }
 
   .s-2 h2 {
@@ -934,9 +922,9 @@ letter-spacing: 1.28px;
   }
 
   .evo-detail-copy {
-    font-size: 20px;
-    line-height: 1.28;
-    letter-spacing: 1px;
+    font-size: 21px;
+    line-height: 1.35;
+    letter-spacing: 0.5px;
   }
 
   .s2-mammoth-abs {
@@ -951,13 +939,11 @@ letter-spacing: 1.28px;
   }
 }
 
-
 @media (max-width: 767px) {
   .s-2 {
     min-height: auto;
     height: 180vh;
     padding: 44px 18px 290px;
-
   }
 
   .s-2 h2 {
@@ -979,7 +965,6 @@ letter-spacing: 1.28px;
   .evo-detail-left {
     position: static;
     gap: 14px;
-    
   }
 
   .evo-air-img {
@@ -1001,7 +986,6 @@ letter-spacing: 1.28px;
 
   .evo-marine-img {
     width: 235px;
-
   }
 
   .evo-detail-right {
@@ -1009,27 +993,23 @@ letter-spacing: 1.28px;
   }
 
   .evo-detail-copy {
-    font-size: 16px;
-    line-height: 130%;
-    letter-spacing: 0.7px;
+    font-size: 17px;
+    line-height: 1.38;
+    letter-spacing: 0.4px;
     width: 100%;
   }
 
- 
   .s2-mammoth-abs {
     top: auto;
     bottom: -4%;
     right: 10%;
     transform: translateX(50%);
     width: 1294px;
-   
     height: 565px;
     z-index: 4;
     position: absolute;
-    transform: translateX(50%);
   }
 }
-
 
 @media (max-width: 430px) and (min-aspect-ratio: 1/2) {
   .s-2 {
@@ -1048,11 +1028,9 @@ letter-spacing: 1.28px;
   }
 
   .evo-detail-copy {
-    font-size: 10.5px;
+    font-size: 14px;
   }
-
-
-} 
+}
 
 .s-3 {
   position: relative;
@@ -1064,13 +1042,10 @@ letter-spacing: 1.28px;
   height: 255vh;
 }
 
-
 .s3-foliage {
   position: absolute;
   top: -5%;
- 
   width: 640px;
- 
   height: auto;
   pointer-events: none;
   z-index: 2;
@@ -1083,7 +1058,6 @@ letter-spacing: 1.28px;
 .s3-foliage-tr {
   right: -5%;
 }
-
 
 .s3-header {
   position: relative;
@@ -1121,11 +1095,11 @@ letter-spacing: 1.28px;
 }
 
 .s3-subtitle {
-  color: rgba(248, 244, 235, 0.88);
-  font-family: "Rubik Mono One", sans-serif;
-  font-size: clamp(0.56rem, 0.95vw, 0.72rem);
+  color: rgba(248, 244, 235, 0.9);
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
   line-height: 1.45;
-  letter-spacing: 0.9px;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
   max-width: 540px;
 }
@@ -1155,7 +1129,6 @@ letter-spacing: 1.28px;
   background-color: #ffca4b;
 }
 
-
 .extinct-stamps-grid {
   position: relative;
   z-index: 3;
@@ -1165,7 +1138,6 @@ letter-spacing: 1.28px;
   max-width: 960px;
   margin: 0 auto;
 }
-
 
 .stamp-card {
   position: relative;
@@ -1184,7 +1156,6 @@ letter-spacing: 1.28px;
   z-index: 4;
 }
 
-
 .stamp-card::before {
   background-image:
     radial-gradient(circle at 0 50%, #111c13 4.5px, transparent 5px),
@@ -1201,7 +1172,6 @@ letter-spacing: 1.28px;
   background-repeat: repeat-x;
 }
 
-
 .stamp-inner {
   position: relative;
   min-height: 230px;
@@ -1213,7 +1183,6 @@ letter-spacing: 1.28px;
   gap: 10px;
   overflow: hidden;
 }
-
 
 .stamp-card.is-left .stamp-inner {
   flex-direction: row-reverse;
@@ -1232,7 +1201,6 @@ letter-spacing: 1.28px;
 .stamp-card.is-right .stamp-meta {
   align-items: flex-start;
 }
-
 
 .stamp-inner::before {
   content: "";
@@ -1301,22 +1269,17 @@ letter-spacing: 1.28px;
   pointer-events: none;
 }
 
-
 .s3-bottom-fossil {
   position: absolute;
   bottom: 0%;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
- 
   height: 100%;
   pointer-events: none;
   z-index: 2;
   mix-blend-mode: color-dodge;
 }
-
-
-
 
 .extinct-stamps-grid {
   position: relative;
@@ -1329,7 +1292,6 @@ letter-spacing: 1.28px;
   margin: 0 auto;
 }
 
-
 .stamp-card {
   position: relative;
   width: 100%;
@@ -1338,7 +1300,6 @@ letter-spacing: 1.28px;
   filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.4));
   cursor: pointer;
 }
-
 
 .stamp-inner {
   position: relative;
@@ -1435,7 +1396,7 @@ letter-spacing: 1.28px;
   }
 
   .s3-subtitle {
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1.5;
     max-width: 100%;
   }
@@ -1443,8 +1404,7 @@ letter-spacing: 1.28px;
   .s3-vr-btn {
     margin-top: 6px;
     margin-bottom: 24px;
-   
-       font-size: 25px;
+    font-size: 25px;
   }
 
   .extinct-stamps-grid {
@@ -1492,7 +1452,6 @@ letter-spacing: 1.28px;
   }
 
   .stamp-btn {
-    
     font-size: 25px;
   }
 
@@ -1539,7 +1498,7 @@ letter-spacing: 1.28px;
   }
 
   .s3-subtitle {
-    font-size: 0.62rem;
+    font-size: 15px;
     line-height: 1.45;
     max-width: 100%;
   }
@@ -1590,7 +1549,6 @@ letter-spacing: 1.28px;
   }
 
   .stamp-title {
-    
     font-size: 30px;
     line-height: 0.96;
     margin-bottom: 10px;
@@ -1598,13 +1556,12 @@ letter-spacing: 1.28px;
 
   .stamp-btn {
     padding: 6px 12px;
-    font-size: 20px
+    font-size: 20px;
   }
 
   .stamp-img {
-    width: 54%;
-   width: 140%;
-   height: 225px;
+    width: 140%;
+    height: 225px;
     bottom: -10px;
   }
 }
@@ -1635,7 +1592,7 @@ letter-spacing: 1.28px;
   }
 
   .stamp-img {
-   height: 200px;
+    height: 200px;
   }
 }
 
@@ -1650,14 +1607,13 @@ letter-spacing: 1.28px;
 
 .about-card {
   position: relative;
- 
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(280px, 1.05fr) minmax(300px, 1fr);
   align-items: center;
   gap: 28px;
-
 }
+
 .about-fossil-col {
   position: relative;
   display: flex;
@@ -1669,13 +1625,13 @@ letter-spacing: 1.28px;
 
 .about-skeleton-img {
   width: 110%;
-   position: absolute;
+  position: absolute;
   object-fit: contain;
   transform: translateY(-24px);
   filter: drop-shadow(0 16px 24px rgba(17, 28, 19, 0.22));
   pointer-events: none;
-  top:-60%
-  ;z-index: 6;
+  top: -60%;
+  z-index: 6;
 }
 
 .about-content-col {
@@ -1702,17 +1658,17 @@ letter-spacing: 1.28px;
 
 .about-points {
   list-style: disc;
-   position: absolute;
+  position: absolute;
   margin: 0 0 24px 220px;
   max-width: 440px;
   display: flex;
   flex-direction: column;
   gap: 12px;
   color: #141414;
-  font-family: "Rubik Mono One", sans-serif;
-  font-size:16px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
   line-height: 1.45;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
   top: 50%;
 }
@@ -1730,7 +1686,7 @@ letter-spacing: 1.28px;
   margin-top: 4px;
   position: absolute;
   top: 100%;
-  left:-40%;
+  left: -40%;
 }
 
 .about-marine-img {
@@ -1749,6 +1705,7 @@ letter-spacing: 1.28px;
   align-self: flex-end;
   opacity: 0.72;
 }
+
 @media (min-width: 768px) and (max-width: 1024px) {
   .s-4 {
     height: auto;
@@ -1771,7 +1728,6 @@ letter-spacing: 1.28px;
     left: -50%;
     transform: none;
     position: absolute;
-    
   }
 
   .about-title {
@@ -1785,7 +1741,7 @@ letter-spacing: 1.28px;
     top: auto;
     margin: 0 0 20px;
     max-width: 100%;
-    font-size: 16px;
+    font-size: 18px;
     gap: 10px;
   }
 
@@ -1811,34 +1767,30 @@ letter-spacing: 1.28px;
   .about-card {
     grid-template-columns: 1fr;
     gap: 18px;
-        margin-top: 0;
+    margin-top: 0;
     padding: 0;
   }
 
   .about-fossil-col {
     min-height: 290px;
-        margin-top: 0;
+    margin-top: 0;
     padding: 0;
   }
 
   .about-skeleton-img {
     width: 135%;
-
-
     left: 20%;
     transform: translatey(-50%);
-    ;position: absolute;
+    position: absolute;
     top: -30%;
-    
   }
 
   .about-content-col {
     padding-right: 0;
-    
   }
 
   .about-title {
-    font-size: 100PX;
+    font-size: 100px;
     margin-bottom: 14px;
     margin-top: 0;
     padding: 0;
@@ -1849,7 +1801,7 @@ letter-spacing: 1.28px;
     top: auto;
     margin: 0 0 18px;
     max-width: 100%;
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.45;
     gap: 10px;
   }
@@ -1858,13 +1810,12 @@ letter-spacing: 1.28px;
     position: relative;
     top: auto;
     left: auto;
-    
   }
 
   .about-marine-img {
     width: 1255px;
   }
-} 
+}
 
 @media (max-width: 430px) and (min-aspect-ratio: 1/2) {
   .s-4 {
@@ -1885,9 +1836,9 @@ letter-spacing: 1.28px;
   }
 
   .about-points {
-    font-size: 10.5px;
+    font-size: 15px;
   }
-}  
+}
 
 .s-5 {
   position: relative;
@@ -1901,9 +1852,6 @@ letter-spacing: 1.28px;
   display: flex;
   align-items: center;
   padding: 96px 48px;
-
-
-  
 }
 
 .xr-overlay {
@@ -1914,7 +1862,6 @@ letter-spacing: 1.28px;
     rgba(13, 24, 15, 0.82) 0%,
     rgba(15, 28, 17, 0.72) 50%,
     rgba(13, 24, 15, 0.84) 100%
-    
   );
   pointer-events: none;
   z-index: 1;
@@ -1963,10 +1910,10 @@ letter-spacing: 1.28px;
   padding-left: 16px;
   margin: 0 0 22px;
   color: #F8F4EB;
-  font-family: "Rubik Mono One", sans-serif;
-  font-size:14px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
   line-height: 1.55;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
 }
 
@@ -1996,6 +1943,7 @@ letter-spacing: 1.28px;
   background-color: #ffbe33;
   transform: translateY(-2px);
 }
+
 @media (min-width: 768px) and (max-width: 1024px) {
   .s-5 {
     min-height: 100vh;
@@ -2020,7 +1968,7 @@ letter-spacing: 1.28px;
   }
 
   .s-5 .xr-desc-list {
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.55;
     margin: 0 0 26px;
   }
@@ -2054,7 +2002,7 @@ letter-spacing: 1.28px;
   }
 
   .s-5 .xr-desc-list {
-    font-size: 10.5px;
+    font-size: 15px;
     line-height: 1.5;
     padding-left: 16px;
     margin: 0 0 22px;
@@ -2082,7 +2030,7 @@ letter-spacing: 1.28px;
   }
 
   .s-5 .xr-desc-list {
-    font-size: 9.5px;
+    font-size: 14px;
     margin: 0 0 20px;
   }
 
@@ -2091,6 +2039,7 @@ letter-spacing: 1.28px;
     font-size: 0.9rem;
   }
 }
+
 .s-6 {
   position: relative;
   width: 100%;
@@ -2172,10 +2121,10 @@ letter-spacing: 1.28px;
 }
 
 .faq-side-note {
-  font-family: "Rubik Mono One", sans-serif;
-  font-size: 0.62rem;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
   line-height: 1.45;
-  color: rgba(248, 244, 235, 0.58);
+  color: rgba(248, 244, 235, 0.65);
   opacity: 0;
   transform: translateY(6px);
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -2280,11 +2229,11 @@ letter-spacing: 1.28px;
 }
 
 .faq-ans-p {
-  font-family: "Rubik Mono One", sans-serif;
-  font-size: 0.68rem;
+  font-family: 'Oswald', sans-serif;
+  font-size: 15px;
   line-height: 1.5;
   letter-spacing: 0.3px;
-  color: rgba(248, 244, 235, 0.85);
+  color: rgba(248, 244, 235, 0.88);
 }
 
 .faq-arrow {
@@ -2318,7 +2267,7 @@ letter-spacing: 1.28px;
   }
 
   .faq-ans-p {
-    font-size: 0.62rem;
+    font-size: 14px;
   }
 }
 
@@ -2375,9 +2324,10 @@ letter-spacing: 1.28px;
   }
 
   .faq-ans-p {
-    font-size: 0.64rem;
+    font-size: 14px;
   }
 }
+
 /* ===== S-6: FAQ Responsive Rules ===== */
 
 @media (max-width: 1199px) and (min-width: 1025px) {
@@ -2419,7 +2369,7 @@ letter-spacing: 1.28px;
   }
 
   .s-6 .faq-side-note {
-    font-size: 0.56rem;
+    font-size: 12px;
     line-height: 1.4;
   }
 
@@ -2441,7 +2391,7 @@ letter-spacing: 1.28px;
   }
 
   .s-6 .faq-ans-p {
-    font-size: 0.6rem;
+    font-size: 14px;
     line-height: 1.48;
   }
 
@@ -2518,7 +2468,7 @@ letter-spacing: 1.28px;
   }
 
   .s-6 .faq-ans-p {
-    font-size: 0.62rem;
+    font-size: 14px;
     line-height: 1.5;
   }
 
@@ -2555,7 +2505,7 @@ letter-spacing: 1.28px;
   }
 
   .s-6 .faq-ans-p {
-    font-size: 0.58rem;
+    font-size: 13px;
   }
 
   .s-6 .faq-arrow {
@@ -2563,17 +2513,16 @@ letter-spacing: 1.28px;
     font-size: 1.1rem;
   }
 }
+
 .site-footer {
   position: relative;
   width: 100%;
- height:100vh;
+  height: 100vh;
   background-color: #F8F4EB;
   color: #141414;
   padding: 104px 68px 28px 68px;
   overflow: hidden;
   z-index: 10;
-
-  
 }
 
 .footer-artwork {
@@ -2614,12 +2563,6 @@ letter-spacing: 1.28px;
 .footer-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.footer-brand {
-  display: inline-flex;
-  align-items: center;
   gap: 14px;
   margin-bottom: 14px;
 }
@@ -2632,9 +2575,11 @@ letter-spacing: 1.28px;
   display: inline-block;
   flex-shrink: 0;
 }
-#gg{
-   margin-top: 60px;
+
+#gg {
+  margin-top: 60px;
 }
+
 .footer-brand-text {
   display: flex;
   flex-direction: column;
@@ -2647,8 +2592,8 @@ letter-spacing: 1.28px;
 
 .footer-brand-sub {
   margin: 0;
-  font-family: "Rubik Mono One", sans-serif;
-  font-size: 12px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
   line-height: 1.5;
   letter-spacing: 0.35px;
   color: #141414;
@@ -2684,7 +2629,7 @@ letter-spacing: 1.28px;
 }
 
 .footer-links a {
-  font-family: "Rubik Mono One", sans-serif;
+  font-family: 'Oswald', sans-serif;
   font-size: 16px;
   line-height: 1.45;
   letter-spacing: 0.4px;
@@ -2706,8 +2651,8 @@ letter-spacing: 1.28px;
 
 .footer-newsletter-copy {
   margin: 0;
-  font-family: "Rubik Mono One", sans-serif;
-  font-size: 0.58rem;
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
   line-height: 1.55;
   letter-spacing: 0.35px;
   color: #141414;
@@ -2720,8 +2665,8 @@ letter-spacing: 1.28px;
   justify-content: flex-end;
   gap: 24px;
   flex-wrap: wrap;
-  font-family: "Rubik Mono One", sans-serif;
-  font-size: 0.5rem;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
   line-height: 1.4;
   letter-spacing: 0.3px;
   color: #141414;
@@ -2743,21 +2688,21 @@ letter-spacing: 1.28px;
     min-height: 460px;
     padding: 52px 32px 24px;
   }
-  
-.footer-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 24px;
-  flex-wrap: wrap;
-  font-family: "Rubik Mono One", sans-serif;
-  font-size: 16px;
-  line-height: 1.4;
-  letter-spacing: 0.3px;
-  color: #141414;
-  text-transform: uppercase;
-  width: 500px;
-}
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: 0.3px;
+    color: #141414;
+    text-transform: uppercase;
+    width: 500px;
+  }
 
   .footer-grid {
     grid-template-columns: repeat(4, minmax(110px, 1fr));
@@ -2781,7 +2726,6 @@ letter-spacing: 1.28px;
     min-height: auto;
     padding: 48px 20px 24px;
   }
- 
 
   .footer-inner {
     min-height: auto;
@@ -2805,13 +2749,13 @@ letter-spacing: 1.28px;
 
   .footer-links a,
   .footer-newsletter-copy {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .footer-bottom {
     justify-content: flex-start;
     gap: 10px 16px;
-    font-size: 0.46rem;
+    font-size: 12px;
   }
 }
 
@@ -2824,6 +2768,7 @@ letter-spacing: 1.28px;
     gap: 22px 14px;
   }
 }
+
 #fossils-extinct-section.s-3 {
   min-height: 680vh;
   height: auto;
@@ -2919,8 +2864,6 @@ letter-spacing: 1.28px;
   text-transform: uppercase;
 }
 
-
-
 #fossils-stamps-grid.stamps-stacked-layout .stamp-btn:hover {
   background-color: #ffc63d;
   transform: translateY(-2px);
@@ -2932,8 +2875,7 @@ letter-spacing: 1.28px;
   align-self: flex-end;
   flex: 0 0 54%;
   width: 84%;
-
-  height:100%;
+  height: 100%;
   object-fit: contain;
   object-position: right bottom;
   display: block;
@@ -2969,10 +2911,7 @@ letter-spacing: 1.28px;
   #fossils-stamps-grid.stamps-stacked-layout .stamp-title {
     font-size: clamp(1.35rem, 6.2vw, 2.05rem);
   }
-
- 
 }
-
 
 #fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-left .stamp-inner,
 #fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-left .stamp-inner {
@@ -2984,7 +2923,6 @@ letter-spacing: 1.28px;
   align-items: flex-end;
   text-align: right;
 }
-
 
 #fossils-stamps-grid.stamps-stacked-layout .stamp-card.img-right .stamp-inner,
 #fossils-stamps-grid.stamps-stacked-layout .stamp-card.is-right .stamp-inner {
@@ -3026,8 +2964,8 @@ letter-spacing: 1.28px;
     transform: translate3d(0, 0, 0) scale(1.03) rotate(-0.5deg);
   }
 }
-#fossils-stamps-grid.stamps-stacked-layout .stamp-img {
 
+#fossils-stamps-grid.stamps-stacked-layout .stamp-img {
   --img-h: 92%;
   --img-max-h: 600px;
   --img-x: 10%;
@@ -3041,8 +2979,7 @@ letter-spacing: 1.28px;
   align-self: flex-end;
   flex: 0 0 var(--img-w);
   width: var(--img-w);
- 
- bottom: -10%;
+  bottom: -10%;
   max-height: var(--img-max-h);
   object-fit: contain;
 
@@ -3052,11 +2989,9 @@ letter-spacing: 1.28px;
   display: block;
 }
 
-
 #fossils-stamps-grid.stamps-stacked-layout .stamp-img[data-animal-id="tyrannosaur"] {
   --img-w: 66%;
   --img-h: 95%;
-
   --img-scale: 1;
   position: absolute;
 }
@@ -3101,54 +3036,6 @@ letter-spacing: 1.28px;
   --img-scale: 1;
 }
 
-
-/* 
-@media (min-width: 768px) and (max-width: 1024px) {
-  #fossils-stamps-grid.stamps-stacked-layout .stamp-card {
-    height: 500px;
-  }
-
-  #fossils-stamps-grid.stamps-stacked-layout .stamp-meta {
-    max-width: 38%;
-  }
-
-  #fossils-stamps-grid.stamps-stacked-layout .stamp-img {
-    --img-w: 64%;
-    --img-h: 98%;
-    --img-max-h: 460px;
-    --img-scale: 1.06;
-  }
-} */
-/* 
-@media (max-width: 767px) {
-  #fossils-stamps-grid.stamps-stacked-layout .stamp-card {
-    min-height: 270px;
-  }
-
-  #fossils-stamps-grid.stamps-stacked-layout .stamp-inner {
-    min-height: 250px;
-    padding: 14px 14px 12px;
-    gap: 8px;
-  }
-
-  #fossils-stamps-grid.stamps-stacked-layout .stamp-meta {
-    max-width: 38%;
-  }
-
-  #fossils-stamps-grid.stamps-stacked-layout .stamp-title {
-    font-size: clamp(1.2rem, 5.2vw, 1.75rem);
-  }
-
-  #fossils-stamps-grid.stamps-stacked-layout .stamp-img {
-    --img-w: 100%;
-    --img-h:50%;
-    --img-max-h: 725px;
-    --img-scale: 1.08;
-    position: absolute;
-    top: 10%;
-  }
-} */
-
 @media (max-width: 767px) {
   #fossils-extinct-section.s-3 {
     min-height: auto;
@@ -3190,7 +3077,6 @@ letter-spacing: 1.28px;
     flex-direction: row;
   }
 
- 
   #fossils-stamps-grid.stamps-stacked-layout .stamp-meta {
     position: relative;
     z-index: 3;
@@ -3205,8 +3091,6 @@ letter-spacing: 1.28px;
     font-size: clamp(1.65rem, 7.2vw, 2.35rem);
     line-height: 0.96;
   }
-
-
 
   #fossils-stamps-grid.stamps-stacked-layout .stamp-img {
     position: relative;
@@ -3326,24 +3210,20 @@ letter-spacing: 1.28px;
 
 @media (max-width: 767px) {
   .specimen-title {
-    font-size:60px;
-    
+    font-size: 60px;
   }
 }
 
-
-@media (min-width: 768px) and (max-width: 1024px){
+@media (min-width: 768px) and (max-width: 1024px) {
   .specimen-title {
-    font-size:120px;
-    
+    font-size: 120px;
   }
-
 }
-
 
 .specimen-stamp-card {
   position: relative;
-  z-index: 12;
+  z-index: 25 !important;
+  pointer-events: auto;
   width: min(365px, 33vw);
   margin: 22vh auto 0 28px;
   background-color: #f7f3ea;
@@ -3358,9 +3238,8 @@ letter-spacing: 1.28px;
     radial-gradient(circle, transparent 4px, #000 4.5px) 0 0 / 13px 13px round;
   mask-composite: exclude;
   -webkit-mask-composite: source-over;
-
-  top:26%
-  ;left: 4%;
+  top: 26%;
+  left: 4%;
 }
 
 .specimen-stamp-inner {
@@ -3417,15 +3296,19 @@ letter-spacing: 1.28px;
 }
 
 .spec-val {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(0.68rem, 0.95vw, 0.8rem);
-  font-weight: 700;
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+  font-weight: 500;
   color: #ffffff;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
 }
 
 .specimen-ar-btn {
+  position: relative;
+  z-index: 30;
+  pointer-events: auto;
+  touch-action: manipulation;
   background-color: #f4b324;
   color: #141414;
   border: none;
@@ -3516,9 +3399,9 @@ letter-spacing: 1.28px;
 
 .hotspot-card p {
   margin: 0 0 5px;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 0.74rem;
-  line-height: 1.38;
+  font-family: 'Oswald', sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
   color: #e2e8f0;
 }
 
@@ -3547,7 +3430,6 @@ letter-spacing: 1.28px;
   border-radius: 4px;
 }
 
-
 .qr-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -3560,11 +3442,14 @@ letter-spacing: 1.28px;
   padding: 20px;
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
 .qr-modal-backdrop.is-open {
-  opacity: 1;
-  visibility: visible;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
 }
 
 .qr-modal-box {
@@ -3611,7 +3496,8 @@ letter-spacing: 1.28px;
   object-fit: contain;
   display: block;
 }
-#gg{
+
+#gg {
   position: absolute;
   top: 5%;
 }
@@ -3627,9 +3513,9 @@ letter-spacing: 1.28px;
 
 .qr-scan-hint {
   display: block;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 0.78rem;
-  font-weight: 500;
+  font-family: 'Oswald', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
   color: #334155;
 }
 
@@ -3639,6 +3525,7 @@ letter-spacing: 1.28px;
   .reset-focus-btn {
     display: none;
   }
+
   .specimen-stamp-card {
     position: relative;
     top: 65%;
@@ -3668,68 +3555,56 @@ letter-spacing: 1.28px;
   }
 
   .spec-val {
-    font-size: 20px;
+    font-size: 22px;
   }
 
   .specimen-ar-btn {
     padding: 10px 24px;
     font-size: 1.3rem;
   }
-
-
-
 }
-
 
 @media (max-width: 767px) {
   .specimen-hero .dino-wrapper {
-    width:0%;
+    width: 0%;
     height: 175px;
-   
   }
-  #hhhhh{
+
+  #hhhhh {
     display: none;
   }
 
-  #jjj{
+  #jjj {
     position: absolute;
   }
 
-#mm{
-  width: 210%;
-  position: relative;
-  top: 20%;
-}
+  #mm {
+    width: 210%;
+    position: relative;
+    top: 20%;
+  }
+
   .specimen-stamp-card {
     width: min(390px, 92vw);
     padding: 10px;
     height: 265px;
     margin-top: 20px;
-  
   }
 
   .specimen-stamp-inner {
     padding: 18px 16px 16px;
-     height: 99%;
+    height: 99%;
   }
 
   .spec-val {
-    font-size: 16px;
+    font-size: 18px;
   }
 }
 
-
 @media (max-width: 767px) {
-
-
-  /* .specimen-stamp-inner {
-    padding: 13px 13px 12px;
-  } */
-
   .specimen-stamp-heading {
     margin-bottom: 8px;
-   
-    font-size:30px;
+    font-size: 30px;
   }
 
   .specimen-specs-list {
@@ -3738,15 +3613,14 @@ letter-spacing: 1.28px;
   }
 
   .spec-key {
-    font-size:20px;
+    font-size: 20px;
   }
 
   .spec-val {
-    font-size: 16px;
+    font-size: 18px;
   }
-
- 
 }
+
 @media (max-width: 767px) {
   .s-1 {
     height: 100dvh;
@@ -3758,11 +3632,11 @@ letter-spacing: 1.28px;
     top: 14%;
     left: 0;
     width: 100%;
-    font-size:90px;
+    font-size: 90px;
     z-index: 2;
   }
 
- .s-1 .dino-wrapper {
+  .s-1 .dino-wrapper {
     bottom: -5%;
     left: 50%;
     transform: translateX(-50%);
@@ -3770,7 +3644,8 @@ letter-spacing: 1.28px;
     height: 100dvh;
     z-index: 3;
   }
-  #gg{
+
+  #gg {
     font-size: 70px;
     margin-top: 60px;
   }
@@ -3792,7 +3667,7 @@ letter-spacing: 1.28px;
   }
 
   .s-1 .caption-text {
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.35;
     margin-bottom: 6px;
   }
@@ -3813,15 +3688,16 @@ letter-spacing: 1.28px;
     top: 12%;
     z-index: 2;
   }
-  #hh{
+
+  #hh {
     font-size: 200px;
   }
-#mm{
-    bottom: -23%;
-   width: 215vw;
-    height: 105dvh;
-}
 
+  #mm {
+    bottom: -23%;
+    width: 215vw;
+    height: 105dvh;
+  }
 
   .s-1 .dino-wrapper {
     bottom: -5%;
@@ -3831,8 +3707,6 @@ letter-spacing: 1.28px;
     height: 100dvh;
     z-index: 3;
   }
-
-
 
   .s-1 .hero-caption {
     top: auto;

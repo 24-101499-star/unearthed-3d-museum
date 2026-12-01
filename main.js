@@ -905,7 +905,8 @@ window.addEventListener("DOMContentLoaded", () => {
       titleColor: "#4a332d",
       img: "img/mammoth.svg",
       era: "Pleistocene",
-      diet: "Herbivore"
+      diet: "Herbivore",
+       href: "index copy 3.html"
     },
     {
       id: "stegosaurus",
@@ -916,7 +917,8 @@ window.addEventListener("DOMContentLoaded", () => {
       titleColor: "#F8F4EB",
       img: "img/stegosaurus.svg",
       era: "Late Jurassic",
-      diet: "Herbivore"
+      diet: "Herbivore",
+         href: "index copy 4.html"
     },
     {
       id: "triceratops",
@@ -928,6 +930,8 @@ window.addEventListener("DOMContentLoaded", () => {
       img: "img/triceratops.svg",
       era: "Late Cretaceous",
       diet: "Herbivore"
+         ,
+         href: "index copy 6.html"
     },
     {
       id: "dodo",
@@ -940,6 +944,8 @@ window.addEventListener("DOMContentLoaded", () => {
       era: "Holocene",
       diet: "Herbivore",
       secondPageOnly: true
+      ,
+         href: "index copy 5.html"
     },
     {
       id: "sabertooth",
@@ -1695,7 +1701,6 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-
   const skeleton = document.querySelector(".about-skeleton-img");
   if (skeleton) {
     const mq = window.matchMedia("(max-width: 767px)");
@@ -1713,4 +1718,82 @@ window.addEventListener("DOMContentLoaded", () => {
       window.addEventListener("resize", applyMobileFlip, { passive: true });
     }
   }
+
+  // 8. زر EXPLORE IN AR وبوب أب الـ QR (ديسكتوب = بوب أب، موبايل/آيباد = انتقال مباشر للرابط)
+  const openArBtn = document.getElementById("openArQrBtn");
+  const arModal = document.getElementById("arQrModal");
+  const closeArBtn = document.getElementById("closeArQrBtn");
+
+  function isMobileOrTablet() {
+    const ua = navigator.userAgent || navigator.vendor || window.opera || "";
+    const mobileRegex = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i;
+    const isIPadOS =
+      navigator.platform === "MacIntel" &&
+      typeof navigator.maxTouchPoints === "number" &&
+      navigator.maxTouchPoints > 1;
+    const isSmallViewport = window.innerWidth <= 1024;
+
+    return mobileRegex.test(ua) || isIPadOS || isSmallViewport;
+  }
+
+  function openArModal() {
+    if (!arModal) return;
+    arModal.classList.add("is-open", "active");
+    arModal.style.display = "flex";
+    arModal.style.opacity = "1";
+    arModal.style.visibility = "visible";
+    arModal.style.pointerEvents = "auto";
+    arModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeArModal() {
+    if (!arModal) return;
+    arModal.classList.remove("is-open", "active");
+    arModal.style.opacity = "0";
+    arModal.style.visibility = "hidden";
+    arModal.style.pointerEvents = "none";
+    arModal.style.display = "none";
+    arModal.setAttribute("aria-hidden", "true");
+  }
+
+  closeArModal();
+
+  if (openArBtn) {
+    openArBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const arUrl = (openArBtn.getAttribute("data-ar-url") || "").trim();
+
+      if (isMobileOrTablet()) {
+        if (arUrl) {
+          window.location.href = arUrl;
+        }
+      } else {
+        openArModal();
+      }
+    });
+  }
+
+  if (closeArBtn) {
+    closeArBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeArModal();
+    });
+  }
+
+  if (arModal) {
+    arModal.addEventListener("click", (e) => {
+      if (e.target === arModal) {
+        closeArModal();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && arModal && arModal.getAttribute("aria-hidden") === "false") {
+      closeArModal();
+    }
+  });
 });

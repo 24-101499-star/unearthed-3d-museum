@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="THE LAST ERA: a prehistoric survival and research game for desktop and WebXR VR." />
   <title>THE LAST ERA</title>
-  <link rel="stylesheet" href="./src/style.css" />
   <!-- Start-up watchdog: if the game script has not started after a few seconds,
        say why on the loading screen instead of sitting at 0%. -->
   <script>
@@ -22,11 +21,21 @@
       var stage = document.getElementById('loading-stage');
       var label = document.getElementById('progress-label');
       if (!stage || !label) return setTimeout(report, 500);
-      var how = location.protocol === 'file:'
-        ? 'This page was opened directly from disk (file://). Browsers block the game code there.'
-        : 'The game code did not start. This usually means the page is served by a plain file server (such as VS Code Live Server) before dependencies were installed.';
+      var local = /^(localhost|127\.|\[::1\])/.test(location.hostname);
+      var bare = errors.join(' ').indexOf('module specifier') >= 0;
+      var how, fix;
+      if (location.protocol === 'file:') {
+        how = 'This page was opened directly from disk (file://). Browsers block the game code there.';
+        fix = 'double-click <b>run-desktop.bat</b>, or upload the contents of <b>HOSTING_READY</b> to a web server.';
+      } else if (!local || bare) {
+        how = 'This is the unbuilt source code of the game, not the production build' + (bare ? ' (the browser cannot resolve the "three" import).' : '.');
+        fix = 'upload the <b>contents of the HOSTING_READY folder</b> (made by <code>npm run build:hosting</code>), not the project folder.';
+      } else {
+        how = 'The game code did not start. This usually means the page is served by a plain file server (such as VS Code Live Server) before dependencies were installed.';
+        fix = 'double-click <b>run-desktop.bat</b> in the project folder (or run <code>npm install</code> then <code>npm run dev</code>) and use <b>http://localhost:5173</b>.';
+      }
       label.textContent = 'The game could not start.';
-      stage.innerHTML = how + '<br><br><b>Fix:</b> double-click <b>run-desktop.bat</b> in the project folder (or run <code>npm install</code> then <code>npm run dev</code>) and use the address it opens: <b>http://localhost:5173</b>.' +
+      stage.innerHTML = how + '<br><br><b>Fix:</b> ' + fix +
         (errors.length ? '<br><br>Details: ' + errors.slice(0, 3).map(function (x) { return String(x).replace(/</g, '&lt;'); }).join('<br>') : '');
       stage.style.whiteSpace = 'normal';
       stage.style.color = '#e8c15a';
@@ -34,6 +43,8 @@
     window.addEventListener('load', function () { setTimeout(report, 6000); });
   })();
   </script>
+  <script type="module" crossorigin src="./assets/index-B2shXxMk.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BGgwJqmm.css">
 </head>
 <body>
   <div id="scene-container"></div>
@@ -149,6 +160,5 @@
     <button id="audio-gate-btn" class="btn primary">Tap to enable sound</button>
   </div>
 
-  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
